@@ -52,7 +52,7 @@ const vi = {
   experience: {
     sectionLabel: 'Kinh nghiệm làm việc',
     title:        'Quá trình công tác',
-    subtitle:     'Kinh nghiệm triển khai, phân tích nghiệp vụ và phối hợp kỹ thuật cho hệ thống HR/ERP tại <strong>10+</strong> doanh nghiệp, phục vụ hơn <strong>14.000</strong> người dùng cuối.',
+    subtitle:     'Kinh nghiệm làm việc tại hai công ty phát triển sản phẩm, chuyên cung cấp giải pháp phần mềm ERP cho doanh nghiệp.',
     clientsLabel: 'Khách hàng tiêu biểu',
     jobs: [
       {

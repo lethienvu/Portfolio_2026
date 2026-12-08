@@ -1,100 +1,26 @@
+import { createPortal } from 'react-dom';
 import { useEffect, useRef, useState, useCallback } from 'react';
 import './ContactSection.css';
 import { useLanguage } from '../../i18n/LanguageContext.jsx';
-import { ZaloIcon } from '../ProfileCard/ProfileCard.jsx';
-import avatarImg from '../../assets/profile-avatar.webp';
 import qrZaloImg from '../../assets/contactImg/QR_Zalo.webp';
 
 /* ─────────────────── Constants ─────────────────── */
 const EMAIL     = 'lethienvu.se@gmail.com';
 const PHONE     = '+84945949065';
-const LINKEDIN  = 'https://www.linkedin.com/in/l%C3%AA-thi%C3%AAn-v%C5%A9-291219229/';
 const GITHUB    = 'https://github.com/lethienvu';
-const PORTFOLIO = 'https://lethienvu.dev';
-
-const SKILLS_TAGS = ['Frontend', 'Backend', 'UI/UX', 'Business Analysis', 'Tech Lead', 'AI Integration'];
-
-/** HTML of the email signature – mirrors the uploaded email-signature.html layout */
-function buildSignatureHTML(lang) {
-  const avatarUrl = `${window.location.origin}/lethienvu_contact.webp`;
-  const name  = lang === 'vi' ? 'LÊ THIÊN&nbsp;VŨ' : 'LÊ THIÊN&nbsp;VŨ';
-  const title = lang === 'ja'
-    ? '<span style="font-family:cursive;font-size:17px;color:#dc2626;">Fullstack</span>&nbsp;<span style="font-size:13px;color:#2563eb;">software engineer</span>'
-    : '<span style="font-family:cursive;font-size:17px;color:#dc2626;">Fullstack</span>&nbsp;<span style="font-size:13px;color:#2563eb;">software engineer</span>';
-
-  const tags = SKILLS_TAGS.map(t =>
-    `<span style="display:inline-block;border:1px solid #e2e8f0;background:#f8fafc;color:#64748b;font-size:9px;font-weight:500;padding:2px 6px;border-radius:4px;margin:2px;line-height:1.4;">${t}</span>`
-  ).join('');
-
-  return `<table cellpadding="0" cellspacing="0" border="0" style="font-family:'Segoe UI',Arial,sans-serif;font-size:14px;color:#1f2937;border-collapse:collapse;width:560px;max-width:560px;border-radius:16px;box-shadow:0 4px 24px rgba(0,0,0,.06);overflow:hidden;background:#ffffff;">
-  <tr>
-    <td valign="middle" style="vertical-align:middle;text-align:center;width:160px;min-width:160px;padding:24px 16px 24px 20px;">
-      <img src="${avatarUrl}" alt="Lê Thiên Vũ" style="display:block;width:120px;height:160px;object-fit:cover;object-position:center 10%;border:0;vertical-align:middle;margin:0 auto;border-radius:8px;" />
-      <div style="margin-top:12px;text-align:center;">${tags}</div>
-    </td>
-    <td style="width:1px;padding:0;background:#e5e7eb;"></td>
-    <td valign="middle" style="vertical-align:middle;padding:20px 22px 20px 20px;">
-      <div style="font-family:'Segoe UI',Roboto,Arial,sans-serif;font-size:28px;font-weight:700;line-height:1.1;letter-spacing:.5px;text-transform:uppercase;">
-        <span style="color:#1c1c1e;">LÊ THIÊN&nbsp;</span><span style="color:#2563eb;">VŨ</span>
-      </div>
-      <div style="margin-top:5px;line-height:1.1;">${title}</div>
-      <div style="height:1px;background:linear-gradient(90deg,#cbd5e1 0%,transparent 70%);margin:10px 0;"></div>
-      <table cellpadding="0" cellspacing="0" border="0" style="margin-bottom:6px;">
-        <tr>
-          <td style="padding-right:8px;vertical-align:middle;">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M17 3.5H7C4 3.5 2 5 2 8.5V15.5C2 19 4 20.5 7 20.5H17C20 20.5 22 19 22 15.5V8.5C22 5 20 3.5 17 3.5ZM17.47 9.59L14.34 12.09C13.68 12.62 12.84 12.88 12 12.88C11.16 12.88 10.31 12.62 9.66 12.09L6.53 9.59C6.21 9.33 6.16 8.85 6.41 8.53C6.67 8.21 7.14 8.15 7.46 8.41L10.59 10.91C11.35 11.52 12.64 11.52 13.4 10.91L16.53 8.41C16.85 8.15 17.33 8.2 17.58 8.53C17.84 8.85 17.79 9.33 17.47 9.59Z" fill="#475569"/></svg>
-          </td>
-          <td style="vertical-align:middle;"><a href="mailto:${EMAIL}" style="color:#1A1A1A;text-decoration:none;font-size:13px;font-family:'Segoe UI',Arial,sans-serif;">${EMAIL}</a></td>
-        </tr>
-      </table>
-      <table cellpadding="0" cellspacing="0" border="0" style="margin-bottom:10px;">
-        <tr>
-          <td style="padding-right:8px;vertical-align:middle;">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.09 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3 1.22h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.09 8.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 21 15z" fill="#475569"/></svg>
-          </td>
-          <td style="vertical-align:middle;"><a href="tel:${PHONE}" style="color:#1A1A1A;text-decoration:none;font-size:13px;font-family:'Segoe UI',Arial,sans-serif;">(+84) 945 949 065</a></td>
-        </tr>
-      </table>
-      <table cellpadding="0" cellspacing="0" border="0">
-        <tr>
-          <td style="padding-right:8px;">
-            <a href="${LINKEDIN}" style="display:inline-block;text-decoration:none;">
-              <table cellpadding="0" cellspacing="0" border="0"><tr><td style="background:#f1f5f9;border-radius:6px;padding:4px 11px;border:1px solid #e2e8f0;">
-                <table cellpadding="0" cellspacing="0" border="0"><tr>
-                  <td style="padding-right:5px;vertical-align:middle;"><svg xmlns="http://www.w3.org/2000/svg" height="12px" viewBox="0 0 448 512" fill="#475569"><path d="M100.28 448H7.4V148.9h92.88zM53.79 108.1C24.09 108.1 0 83.5 0 53.8a53.79 53.79 0 0 1 107.58 0c0 29.7-24.1 54.3-53.79 54.3zM447.9 448h-92.68V302.4c0-34.7-.7-79.2-48.29-79.2-48.29 0-55.69 37.7-55.69 76.7V448h-92.78V148.9h89.08v40.8h1.3c12.4-23.5 42.69-48.3 87.88-48.3 94 0 111.28 61.9 111.28 142.3V448z"/></svg></td>
-                  <td style="vertical-align:middle;"><span style="color:#475569;font-size:11px;font-weight:600;font-family:'Segoe UI',Arial,sans-serif;">LinkedIn</span></td>
-                </tr></table>
-              </td></tr></table>
-            </a>
-          </td>
-          <td>
-            <a href="${PORTFOLIO}" style="display:inline-block;text-decoration:none;">
-              <table cellpadding="0" cellspacing="0" border="0"><tr><td style="background:#f1f5f9;border-radius:6px;padding:4px 11px;border:1px solid #e2e8f0;">
-                <table cellpadding="0" cellspacing="0" border="0"><tr>
-                  <td style="padding-right:5px;vertical-align:middle;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></td>
-                  <td style="vertical-align:middle;"><span style="color:#475569;font-size:11px;font-weight:600;font-family:'Segoe UI',Arial,sans-serif;">Portfolio</span></td>
-                </tr></table>
-              </td></tr></table>
-            </a>
-          </td>
-        </tr>
-      </table>
-    </td>
-  </tr>
-</table>`;
-}
-
 /* ─────────────────── i18n ─────────────────── */
 const i18n = {
   vi: {
-    sectionHeading: 'Hãy cùng tạo nên điều\nđáng giá.',
-    sectionDescription: 'Bạn có ý tưởng, dự án hoặc cơ hội hợp tác? Tôi luôn sẵn sàng lắng nghe.',
+    sectionHeading: 'Cảm ơn bạn đã quan tâm đến tôi',
+    sectionDescription: 'Nếu bạn muốn hợp tác làm việc với tôi, đừng ngần ngại liên hệ với tôi',
     roleScript:     'Fullstack',
     roleMain:       'Software Engineer (B.Eng.)',
     description:    'Nếu bạn quan tâm đến phát triển phần mềm, giải pháp ERP/HRM hoặc ứng dụng AI, tôi rất vui được trao đổi.',
     emailLabel:     'Liên hệ qua Email',
     copyEmail:      'Sao chép email',
-    copiedEmail:    'Đã sao chép!',
+    copiedEmail:    'Đã sao chép vào bộ nhớ tạm',
+    copyPhone: 'Sao chép số điện thoại',
+    copyWeb: 'Sao chép địa chỉ web',
     send:           'Gửi thư',
     phoneLabel:     'Điện thoại',
     phoneHint:      'Nhấn để gọi',
@@ -125,6 +51,8 @@ const i18n = {
     emailLabel:     'Reach me via Email',
     copyEmail:      'Copy email',
     copiedEmail:    'Copied!',
+    copyPhone: 'Copy phone number',
+    copyWeb: 'Copy web address',
     send:           'Send email',
     phoneLabel:     'Phone',
     phoneHint:      'Tap to call',
@@ -155,6 +83,8 @@ const i18n = {
     emailLabel:     'メールで連絡',
     copyEmail:      'コピー',
     copiedEmail:    'コピーしました！',
+    copyPhone: '電話番号をコピー',
+    copyWeb: 'Webアドレスをコピー',
     send:           'メールを送る',
     phoneLabel:     '電話',
     phoneHint:      'タップして電話',
@@ -185,6 +115,8 @@ const i18n = {
     emailLabel:     '通过邮箱联系',
     copyEmail:      '复制邮箱',
     copiedEmail:    '已复制！',
+    copyPhone: '复制电话号码',
+    copyWeb: '复制网址',
     send:           '发送邮件',
     phoneLabel:     '电话',
     phoneHint:      '点击拨打',
@@ -279,116 +211,23 @@ export default function ContactSection() {
         </header>
         <div className="contact__grid">
 
-          {/* ══ SIGNATURE CARD — mirrors email-signature layout ══ */}
-          <div className="contact__cell contact__cell--sig" aria-labelledby="contact-heading">
-            <div className="contact__sig-aura-layer contact__sig-aura-layer--one" aria-hidden="true" />
-            <div className="contact__sig-aura-layer contact__sig-aura-layer--two" aria-hidden="true" />
-            <div className="contact__sig-grain" aria-hidden="true">
-              <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
-                <filter id="contact-ocean-grain">
-                  <feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="4" stitchTiles="stitch" />
-                  <feColorMatrix type="matrix" values="0.181 0.608 0.061 0 0.075 0.181 0.608 0.061 0 0.075 0.181 0.608 0.061 0 0.075 0 0 0 1 0" />
-                </filter>
-                <rect width="100%" height="100%" filter="url(#contact-ocean-grain)" />
-              </svg>
-            </div>
-
-            {/* LEFT: portrait + tags */}
-            <div className="contact__sig-left">
-              <div className="contact__sig-portrait-wrap">
-                <img
-                  className="contact__sig-portrait"
-                  src={avatarImg}
-                  alt={t.portraitAlt}
-                  width="120" height="160"
-                  loading="lazy" decoding="async"
-                />
-              </div>
-              <div className="contact__sig-social-links" aria-label="Social networks">
-                <button className="contact__sig-social-btn contact__sig-social-btn--zalo" type="button" onClick={() => setQrOpen(true)} aria-label={t.zaloName}>
-                  <ZaloIcon className="contact__zalo-icon" />
-                  <span>Zalo</span>
-                </button>
-                <a className="contact__sig-social-btn contact__sig-social-btn--github" href={GITHUB} target="_blank" rel="noopener noreferrer" aria-label="GitHub">
-                  <Ico.GitHub />
-                  <span>GitHub</span>
-                </a>
-                <a className="contact__sig-social-btn contact__sig-social-btn--linkedin" href={LINKEDIN} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
-                  <Ico.LinkedIn />
-                  <span>LinkedIn</span>
-                </a>
-              </div>
-            </div>
-
-            {/* DIVIDER */}
-            <div className="contact__sig-divider" aria-hidden="true" />
-
-            {/* RIGHT: identity + contacts */}
-            <div className="contact__sig-right">
-              <div className="contact__sig-identity">
-                <div className="contact__sig-name">
-                  <span className="contact__sig-name-plain">LÊ THIÊN </span>
-                  <span className="contact__sig-name-accent">VŨ</span>
-                </div>
-                <div className="contact__sig-title">
-                  <span className="contact__sig-role-main">{t.roleMain}</span>
-                </div>
-              </div>
-
-              <div className="contact__sig-rule" aria-hidden="true" />
-
-              <div className="contact__sig-contact-group">
-                {/* Contact rows */}
-                <div className="contact__sig-contacts">
-                  <div className="contact__sig-row">
-                    <a className="contact__sig-row-link" href={`mailto:${EMAIL}`}>
-                      <span className="contact__sig-row-icon" aria-hidden="true">
-                        <Ico.Mail />
-                      </span>
-                      <span>{EMAIL}</span>
-                    </a>
-                    <span className="contact__sig-row-actions">
-                      <button
-                        className="contact__sig-action"
-                        type="button"
-                        onClick={() => copyEmail(EMAIL)}
-                        aria-label={emailState === 'ok' ? t.copiedEmail : t.copyEmail}
-                        data-tooltip={emailState === 'ok' ? t.copiedEmail : t.copyEmail}
-                      >
-                        {emailState === 'ok' ? <Ico.Check /> : <Ico.Copy />}
-                      </button>
-                      <a className="contact__sig-action" href={`mailto:${EMAIL}`} aria-label={t.send} data-tooltip={t.send}>
-                        <Ico.Send />
-                      </a>
-                    </span>
-                  </div>
-                  <div className="contact__sig-row">
-                    <a className="contact__sig-row-link" href={`tel:${PHONE}`}>
-                      <span className="contact__sig-row-icon" aria-hidden="true">
-                        <Ico.Phone />
-                      </span>
-                      <span>(+84) 945 949 065</span>
-                    </a>
-                    <span className="contact__sig-row-actions">
-                      <button
-                        className="contact__sig-action"
-                        type="button"
-                        onClick={() => copyEmail(PHONE)}
-                        aria-label={t.copyEmail}
-                        data-tooltip={t.copyEmail}
-                      >
-                        <Ico.Copy />
-                      </button>
-                      <a className="contact__sig-action" href={`tel:${PHONE}`} aria-label={t.phoneHint} data-tooltip={t.phoneHint}>
-                        <Ico.Call />
-                      </a>
-                    </span>
-                  </div>
-                </div>
-              </div>
-
-            </div>
+          <div className="contact__business-card">
+            <img
+              className="contact__business-card-image"
+              src={`${import.meta.env.BASE_URL}contact_2026.svg?v=eb3c5c86aa3b`}
+              alt="Lê Thiên Vũ — Senior Software Engineer"
+              width="1050" height="600"
+              loading="lazy" decoding="async"
+            />
+            <a className="contact__card-hotspot contact__card-hotspot--save" href={`${import.meta.env.BASE_URL}vcard.vcf`} download aria-label={t.vcardBtn} title={t.vcardBtn} />
+            <a className="contact__card-hotspot contact__card-hotspot--call" href={`tel:${PHONE}`} aria-label="Call now — (+84) 945 949 065" title={t.phoneHint} />
+            <a className="contact__card-hotspot contact__card-hotspot--send" href={`mailto:${EMAIL}`} aria-label="Send mail — lethienvu.se@gmail.com" title={t.send} />
+            <a className="contact__card-hotspot contact__card-hotspot--zalo" href="https://zalo.me/84945949065" target="_blank" rel="noopener noreferrer" aria-label="Chat now — Zalo" title="Chat now — Zalo" />
+            <button className="contact__card-hotspot contact__card-hotspot--phone" type="button" onClick={() => copyEmail(PHONE)} aria-label={`${t.copyPhone}: (+84) 945 949 065`} title={t.copyPhone} />
+            <button className="contact__card-hotspot contact__card-hotspot--email" type="button" onClick={() => copyEmail(EMAIL)} aria-label={`${t.copyEmail}: ${EMAIL}`} title={t.copyEmail} />
+            <button className="contact__card-hotspot contact__card-hotspot--github" type="button" onClick={() => copyEmail(GITHUB)} aria-label={`${t.copyWeb}: ${GITHUB}`} title={t.copyWeb} />
           </div>
+
 
         </div>{/* /grid */}
       </div>
@@ -412,7 +251,9 @@ export default function ContactSection() {
       </div>
 
       {/* ══ TOAST ══ */}
-      <p className="contact__toast" aria-live="polite" role="status">{toastMsg}</p>
+      {createPortal(<div className="contact__toast" data-visible={Boolean(toastMsg)} data-state={emailState} aria-live="polite" aria-atomic="true" role="status">
+        {toastMsg && <><span className="contact__toast-icon" aria-hidden="true">{emailState === 'ok' ? '✓' : '!'}</span><span>{toastMsg}</span></>}
+      </div>, document.body)}
     </section>
   );
 }

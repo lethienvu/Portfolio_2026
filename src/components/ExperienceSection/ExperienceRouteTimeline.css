@@ -2,7 +2,7 @@
 .experience-route.u318 { position: relative; width: min(100%, 88rem); height: auto; min-height: 0; margin-inline: auto; overflow: visible; color: var(--color-ink); }
 .experience-route .u318-sc { position: relative; overflow: visible; outline: none; }
 .experience-route .u318-sc:focus-visible { outline: 2px solid var(--color-accent); outline-offset: -4px; }
-.experience-route .u318-map { position: relative; height: 850px; }
+.experience-route .u318-map { position: relative; height: var(--route-height); }
 .experience-route .u318-map svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 /* Thin atmospheric bands follow the actual path and stay behind all content. */
 .experience-route .u318-phase {
@@ -13,8 +13,8 @@
   vector-effect: non-scaling-stroke;
   opacity: .12;
 }
-.experience-route .u318-phase--viettin { stroke: var(--color-accent-light); }
-.experience-route .u318-phase--asoft { stroke: var(--color-success); opacity: .075; }
+.experience-route .u318-phase--viettin { stroke: var(--color-success-text); }
+.experience-route .u318-phase--asoft { stroke: var(--color-timeline-asoft); opacity: .075; }
 .experience-route .u318-guide { fill: none; stroke: var(--color-border-strong); stroke-width: 3; stroke-dasharray: 2 8; stroke-linecap: round; }
 .experience-route .u318-route { fill: none; stroke: var(--color-accent); stroke-width: 4; stroke-linecap: round; }
 .experience-route .u318-award-arrow { fill: none; stroke: var(--color-ink-3); stroke-width: 1; stroke-linecap: round; opacity: .25; }
@@ -25,19 +25,19 @@
 .experience-route .u318-stop.on .u318-dot { stroke: var(--color-accent); filter: none; }
 .experience-route .u318-stop.on .u318-dotc { transform: scale(1); }
 .experience-route .u318-pl { fill: var(--color-ink); filter: drop-shadow(0 2px 3px color-mix(in srgb, var(--color-ink) 24%, transparent)); }
-.experience-route .u318-card { position: absolute; z-index: 2; top: var(--card-y); display: grid; grid-template-columns: 2.7rem minmax(0, 1fr); grid-template-rows: auto auto auto; gap: .12rem var(--space-3); width: clamp(15.5rem, 20vw, 18.5rem); padding: var(--space-4); border: 1px solid var(--color-border); border-radius: var(--radius-md); background: var(--color-bg-alt); box-shadow: var(--shadow-sm); color: var(--color-ink); cursor: pointer; opacity: 0; text-align: left; transform: translateY(10px) scale(.94); transition: opacity .35s ease, transform .5s cubic-bezier(.34, 1.45, .64, 1), border-color 180ms ease, box-shadow 180ms ease; }
-/* Center each card on its own horizontal milestone; spacing follows viewport width, not only height. */
-.experience-route .u318-card { left: clamp(.5rem, calc(var(--route-x) - 8.5rem), calc(100% - 18rem)); }
-/* The second milestone card is deliberately anchored to the left of its route dot. */
-.experience-route .u318-card--left-of-dot { left: clamp(.5rem, calc(var(--route-x) - 20.45rem), calc(100% - 20.8rem)); width: clamp(17.5rem, 22vw, 20rem); }
-/* Third milestone: lower and 30% farther left to balance the diagonal route. */
-.experience-route .u318-card--offset-left { left: clamp(.5rem, calc(var(--route-x) - 18rem), calc(100% - 19rem)); }
-/* Fifth milestone: shift right to keep the upper route balanced. */
-.experience-route .u318-card--offset-right { left: clamp(.5rem, calc(var(--route-x) + 2rem), calc(100% - 19rem)); }
-/* Latest milestone: lift and pull left to keep it inside the upper-right route area. */
-.experience-route .u318-card--upper-left { left: clamp(.5rem, calc(var(--route-x) - 22rem), calc(100% - 19rem)); }
-.experience-route .u318-card.on { opacity: 1; transform: none; }
-.experience-route .u318-card--award { left: auto; right: clamp(.5rem, 3vw, 2rem); display: block; width: 18.75rem; min-height: 11.3rem; padding: 0; overflow: hidden; border: 0; border-radius: 1.55rem; background: transparent; box-shadow: none; }
+.experience-route .u318-card { position: absolute; z-index: 2; top: var(--card-y); display: grid; grid-template-columns: 2.7rem minmax(0, 1fr); grid-template-rows: auto auto auto; gap: .12rem var(--space-3); width: min(clamp(18.5rem, 27vw, 24rem), calc(50% - 12px - var(--route-card-gap) - var(--space-4))); padding: var(--space-4); border: 1px solid var(--color-border); border-radius: var(--radius-md); background: var(--color-bg-alt); box-shadow: var(--shadow-sm); color: var(--color-ink); cursor: pointer; opacity: 0; text-align: left; transform: translateY(10px) scale(.94); transition: opacity .35s ease, transform .5s cubic-bezier(.34, 1.45, .64, 1), border-color 180ms ease, box-shadow 180ms ease; }
+/* The SVG dot has a 10px radius plus half its 4px stroke.
+   A shared spacing token controls the clear gap from dot edge to card edge. */
+.experience-route.u318 { --route-card-gap: var(--space-5); }
+.experience-route .u318-milestone-dot { position: absolute; z-index: 1; width: 24px; height: 24px; box-sizing: border-box; border: 4px solid var(--milestone-color, var(--color-accent)); border-radius: var(--radius-full); background: var(--color-bg-alt); transform: translate(-50%, -50%); }
+.experience-route .u318-milestone-dot::after { content: ''; position: absolute; inset: 3px; border-radius: inherit; background: var(--milestone-color, var(--color-accent)); }
+.experience-route .u318-card--right { left: calc(var(--route-x) + 12px + var(--route-card-gap)); right: auto; }
+.experience-route .u318-card--left { left: auto; right: calc(100% - var(--route-x) + 12px + var(--route-card-gap)); }
+.experience-route .u318-card::after { content: ''; position: absolute; top: 50%; width: var(--route-card-gap); height: var(--size-border-thin); background: var(--color-accent); pointer-events: none; }
+.experience-route .u318-card--right::after { right: 100%; }
+.experience-route .u318-card--left::after { left: 100%; }
+.experience-route .u318-card.on { opacity: 1; transform: translateY(-50%); }
+.experience-route .u318-card--award { top: auto; bottom: var(--space-2); left: auto; right: clamp(.5rem, 3vw, 2rem); display: block; width: 18.75rem; min-height: 11.3rem; padding: 0; overflow: visible; border: 0; border-radius: 1.55rem; background: transparent; box-shadow: none; }
 .experience-route .u318-award__face { position: relative; display: block; height: 11.3rem; overflow: hidden; border-radius: 1.55rem; background: linear-gradient(45deg, #fffbf0, #ffdd87); box-shadow: 0 7px 14px color-mix(in srgb, #b1985e 34%, transparent); color: #424c50; transition: box-shadow .3s ease; }
 .experience-route svg.u318-award__trophy { position: absolute; top: 50%; right: 50%; width: 50%; height: 50%; transform: translate(50%, -50%);}
 .experience-route .u318-award__rank { position: absolute; top: 1rem; left: 1rem; color: #ffc64b; font-family: var(--font-display); font-size: var(--text-5xl); font-weight: var(--weight-bold); line-height: 1; letter-spacing: var(--tracking-tight); }
@@ -57,12 +57,17 @@
 html[data-theme="dark"] .experience-route.u318 { background: var(--color-surface); box-shadow: var(--shadow-lg); }
 html[data-theme="dark"] .experience-route .u318-hd, html[data-theme="dark"] .experience-route .u318-card { background: var(--color-surface); }
 html[data-theme="dark"] .experience-route .u318-dot { fill: var(--color-surface); }
+/* Recognition remains at its original bottom-right callout position. */
+.experience-route .u318-card--award.on { transform: none; }
+.experience-route .u318-card--award::after { display: none; }
 /* The cards are readable immediately; scroll only enhances their route-state motion. */
-.experience-route .u318-card { opacity: 1; transform: none; }
-@media (max-width: 760px) { .experience-route.u318 { width: 100%; border-radius: var(--radius-md); }.experience-route .u318-map { min-width: 760px; transform: none; margin-left: 0; }.experience-route .u318-card { width: 14rem; padding: var(--space-3); left: clamp(.5rem, calc(var(--route-x) - 7rem), calc(100% - 14.5rem)); }.experience-route .u318-card--award { right: 1rem; width: 16rem; padding: 0; }.experience-route .u318-card__role, .experience-route .u318-card__company, .experience-route .u318-card__period { font-size: var(--text-xs); } }
+.experience-route .u318-card { opacity: 1; transform: translateY(-50%); }
 @media (prefers-reduced-motion: reduce) { .experience-route .u318-route, .experience-route .u318-dot, .experience-route .u318-dotc, .experience-route .u318-card, .experience-route .u318-pl { transition: none; } }
 
-@media (max-width: 760px) { .experience-route .u318-sc { overflow-x: auto; overscroll-behavior-inline: contain; } }
+
+
+/* Date sits above its own dot, independently of card content height. */
+.experience-route .u318-milestone-date { position: absolute; z-index: 2; padding: var(--space-1) var(--space-2); border-radius: var(--radius-sm); background: var(--color-bg-alt); color: var(--color-ink-2); font-size: var(--text-xs); font-weight: var(--weight-semibold); line-height: var(--leading-tight); white-space: nowrap; font-variant-numeric: tabular-nums; transform: translate(-50%, calc(-100% - 20px)); pointer-events: none; }
 
 @media (max-width: 760px) {
   .experience-route .u318-sc { overflow-x: hidden; }
@@ -70,13 +75,17 @@ html[data-theme="dark"] .experience-route .u318-dot { fill: var(--color-surface)
     min-width: 0;
     height: auto;
     display: grid;
-    gap: var(--space-3);
+    gap: var(--space-5);
+    padding-left: calc(64px + var(--route-card-gap));
   }
+  .experience-route .u318-milestone-dot,
+  .experience-route .u318-milestone-date { display: none; }
   .experience-route .u318-map > svg {
     display: none;
   }
   .experience-route .u318-card,
-  .experience-route .u318-card--left-of-dot,
+  .experience-route .u318-card--left,
+  .experience-route .u318-card--right,
   .experience-route .u318-card--offset-left,
   .experience-route .u318-card--offset-right,
   .experience-route .u318-card--upper-left,
@@ -85,8 +94,28 @@ html[data-theme="dark"] .experience-route .u318-dot { fill: var(--color-surface)
     inset: auto;
     width: 100%;
     max-width: none;
+    transform: none;
+    overflow: visible;
   }
+  .experience-route .u318-card::after { content: var(--milestone-date); left: calc(-36px - var(--route-card-gap)); right: auto; top: calc(50% - 20px); width: auto; height: auto; padding: var(--space-1); border-radius: var(--radius-sm); background: var(--color-bg-alt); color: var(--color-ink-2); font-size: var(--text-xs); font-weight: var(--weight-semibold); white-space: nowrap; transform: translate(-50%, -100%); }
+  .experience-route .u318-card--award::after { display: block; }
+  .experience-route .u318-card::before { content: ''; position: absolute; top: calc(50% - 12px); left: calc(-24px - var(--route-card-gap)); width: 24px; height: 24px; box-sizing: border-box; border: 4px solid var(--milestone-color, var(--color-accent)); border-radius: var(--radius-full); background: var(--color-bg-alt); }
   .experience-route .u318-card--award {
     min-height: 11.3rem;
   }
 }
+
+/* Company-specific route colors; the invisible full path drives the plane. */
+.experience-route .u318-route--geometry { stroke: none; }
+.experience-route .u318-route--viettin { stroke: var(--color-success-text); }
+.experience-route .u318-route--asoft { stroke: var(--color-timeline-asoft); }
+.experience-route .u318-route--other { stroke: var(--color-warning-text); }
+.experience-route .u318-endpoint-dates { display: none; }
+@media (max-width: 760px) {
+  .experience-route .u318-endpoint-dates { display: flex; grid-row: 1; gap: var(--space-4); color: var(--color-ink-2); font-size: var(--text-xs); }
+  .experience-route .u318-endpoint-dates span { display: inline-flex; align-items: center; gap: var(--space-2); }
+  .experience-route .u318-endpoint-dates span::before { content: ''; width: var(--size-dot-md); height: var(--size-dot-md); border-radius: var(--radius-full); background: var(--milestone-color, var(--color-accent)); }
+}
+
+.experience-route .u318-route--transition { stroke: var(--color-ink-3); }
+.experience-route .u318-phase--transition { stroke: var(--color-ink-3); }

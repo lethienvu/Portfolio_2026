@@ -46,7 +46,7 @@ const COPY = {
     view: 'Xem chi tiết dự án', close: 'Đóng chi tiết dự án', role: 'Vai trò của tôi', contribution: 'Đóng góp cá nhân',
     sections: ['Tổng quan', 'Vai trò của tôi', 'Thách thức', 'Giải pháp & quyết định', 'Kết quả', 'Bằng chứng'],
     groups: ['Tham gia, thực hiện các dự án phát triển ứng dụng web - app', 'Trực tiếp triển khai các dự án ERP, HRM'],
-    software: 'Sản phẩm phần mềm', implementation: 'Triển khai HRM / ERP', skills: 'Năng lực có nguồn',
+    software: 'Sản phẩm phần mềm', implementation: 'Triển khai ERP', skills: 'Năng lực có nguồn',
     pending: 'Dự án đã triển khai', missingRole: 'Tham gia triển khai theo vai trò kỹ thuật và nghiệp vụ.',
     missingContribution: 'Cấu hình, hỗ trợ triển khai và phối hợp bàn giao cho khách hàng.',
     missingChallenge: 'Đáp ứng yêu cầu vận hành của dự án.',
@@ -255,7 +255,7 @@ export default function CaseStudies() {
         </div>
         <div className="case-studies__filters" role="group" aria-label={locale === 'vi' ? 'Lọc dự án' : locale === 'ja' ? 'プロジェクトを絞り込む' : locale === 'zh' ? '筛选项目' : 'Filter projects'}>
           {['all', 'software', 'implementation'].map((value, index) => {
-            const filterLabels = locale === 'vi' ? ['Tất cả', 'Phát triển phần mềm', 'Triển khai ERP/HRM']
+            const filterLabels = locale === 'vi' ? ['Tất cả', 'Phát triển phần mềm', 'Triển khai ERP']
               : locale === 'ja' ? ['すべて', 'ソフトウェア開発', 'ERP/HRM導入']
               : locale === 'zh' ? ['全部', '软件开发', 'ERP/HRM实施']
               : ['All', 'Software development', 'ERP/HRM implementation'];

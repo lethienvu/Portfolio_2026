@@ -105,21 +105,7 @@ export default function HeroSection() {
               <span className="hero__name">Lê Thiên <em>Vũ</em></span>
             </span>
             <span className="hero__value-headline"><HtmlText>{localized.headline}</HtmlText></span>
-            <span className="hero__role" aria-label="Fullstack Software Engineer and ERP Implementation Specialist">
-              <span className="hero__role-track hero__role-track--engineering">
-                <span className="hero__role-kicker">Fullstack</span>
-                <span className="hero__role-title">Software Engineer</span>
-                <span className="hero__role-vietnamese">Kỹ sư phần mềm</span>
-              </span>
-              <span className="hero__role-mark" aria-hidden="true">
-                <img src={`${import.meta.env.BASE_URL}favicon.svg`} alt="" />
-              </span>
-              <span className="hero__role-track hero__role-track--erp">
-                <span className="hero__role-kicker">ERP</span>
-                <span className="hero__role-title">Implementation Engineer</span>
-                <span className="hero__role-vietnamese">Kỹ sư triển khai</span>
-              </span>
-            </span>
+
           </h1>
           <div ref={descriptionRef} className={`hero__desc hero__entrance ${isDescriptionExpanded ? 'hero__desc--expanded' : ''}`}>
             <p id="hero-description"><HtmlText>{h.desc}</HtmlText></p>
@@ -148,6 +134,19 @@ export default function HeroSection() {
               ))}
             </div>
           </aside>
+            <span className="hero__role" aria-label="Fullstack Software Engineer and ERP Implementation Specialist">
+              <span className="hero__role-track hero__role-track--engineering">
+                <span className="hero__role-kicker">Fullstack</span>
+                <span className="hero__role-title">Software Engineer</span>
+                <span className="hero__role-vietnamese">Kỹ sư phần mềm</span>
+              </span>
+              <span className="hero__role-mark" aria-hidden="true" style={{ '--role-mark-image': `url("${import.meta.env.BASE_URL}favicon.svg")` }} />
+          <span className="hero__role-track hero__role-track--erp">
+            <span className="hero__role-kicker">ERP</span>
+            <span className="hero__role-title">Implementation Engineer</span>
+            <span className="hero__role-vietnamese">Kỹ sư triển khai</span>
+          </span>
+            </span>
         </div>
         <footer className="hero__footer hero__entrance" aria-label={localized.profileAria}>
           <div className="hero__profile-details">
