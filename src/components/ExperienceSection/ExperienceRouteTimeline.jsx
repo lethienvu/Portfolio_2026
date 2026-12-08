@@ -5,6 +5,7 @@ import './ExperienceRouteTimeline.css';
 // The journey rises chronologically from lower-left to upper-right across the full stage width.
 const ROUTE_WIDTH = 1200;
 const ROUTE_HEIGHT = 1020;
+const MOBILE_QUERY = '(max-width: 760px)';
 
 function milestoneDate(period = '') {
   return period.match(/\b\d{2}\/\d{4}\b/)?.[0] || period.match(/\b\d{4}\b/)?.[0] || '';
@@ -26,10 +27,18 @@ export default function ExperienceRouteTimeline({ jobs, label, detailLabel, onSe
   const planeRef = useRef(null);
   const awardCardRef = useRef(null);
   const [awardCallout, setAwardCallout] = useState('');
+  const [isMobile, setIsMobile] = useState(() =>
+    typeof window !== 'undefined' && window.matchMedia(MOBILE_QUERY).matches
+  );
   const [stageSize, setStageSize] = useState({ width: 1200, cardWidth: 296, clearance: 52 });
   const uid = useId();
   // Source data is newest-first; render oldest-first so time increases from lower-left to upper-right.
 const chronologicalJobs = useMemo(() => [...jobs].reverse(), [jobs]);
+// Keep the desktop geometry and original indices intact; only reverse card rendering on mobile.
+const displayJobs = useMemo(() => {
+  const entries = chronologicalJobs.map((job, index) => ({ job, index }));
+  return isMobile ? entries.reverse() : entries;
+}, [chronologicalJobs, isMobile]);
 const routeNodes = useMemo(() => {
   const nodes = chronologicalJobs.map((job, jobIndex) => ({ date: milestoneDate(job.period), company: job.company, jobIndex }));
   const asoft = nodes.findIndex((node) => /asoft/i.test(node.company || ''));
@@ -62,11 +71,23 @@ const companyPhasePaths = routePoints.slice(1).map((point, index) => {
 });
 
   useEffect(() => {
+    const query = window.matchMedia(MOBILE_QUERY);
+    const sync = () => setIsMobile(query.matches);
+    if (query.addEventListener) query.addEventListener('change', sync);
+    else query.addListener(sync);
+    sync();
+    return () => {
+      if (query.removeEventListener) query.removeEventListener('change', sync);
+      else query.removeListener(sync);
+    };
+  }, []);
+
+  useEffect(() => {
     const map = scrollerRef.current?.querySelector('.u318-map');
     const card = map?.querySelector('.u318-card:not(.u318-card--award)');
     if (!map || !card) return undefined;
     const measure = () => {
-      if (window.matchMedia('(max-width: 760px)').matches) return;
+      if (window.matchMedia(MOBILE_QUERY).matches) return;
       const width = map.getBoundingClientRect().width;
       const cardWidth = card.getBoundingClientRect().width;
       const gap = parseFloat(getComputedStyle(map.closest('.experience-route')).getPropertyValue('--route-card-gap')) || 24;
@@ -163,14 +184,15 @@ const companyPhasePaths = routePoints.slice(1).map((point, index) => {
         {routePoints.map(([x, y], index) => <span id={`${uid}-route-stop-${index}`} key={`dot-${index}`} className="u318-stop u318-milestone-dot on" aria-hidden="true" style={{ left: `${(x / ROUTE_WIDTH) * 100}%`, top: `${y}px`, '--milestone-color': nodeColor(routeNodes[index]) }} />)}
         {routePoints.map(([x, y], index) => <span key={`date-${index}`} className="u318-milestone-date" style={{ left: `${(x / ROUTE_WIDTH) * 100}%`, top: `${y}px` }}>{routeNodes[index].date}</span>)}
         <div className="u318-endpoint-dates">{routeNodes.filter((node) => node.jobIndex === undefined).map((node) => <span key={node.date} style={{ '--milestone-color': nodeColor(node) }}>{node.date}</span>)}</div>
-        {chronologicalJobs.map((job, index) => {
+        {displayJobs.map(({ job, index }, displayIndex) => {
           const [x, y] = points[index];
           const isAward = job.tags?.includes('Employee of the Year');
           // Anchor every card to its milestone with the same edge-to-edge gap.
           const ordinaryIndex = chronologicalJobs.slice(0, index).filter((item) => !item.tags?.includes('Employee of the Year')).length;
           const cardSide = ordinaryIndex % 2 === 0 ? 'left' : 'right';
-          const cardStyle = { '--card-y': `${y}px`, '--route-x': `${(x / ROUTE_WIDTH) * 100}%`, '--milestone-date': `"${milestoneDate(job.period)}"`, '--milestone-color': companyColor(job.company) };
-          if (isAward) return <button ref={awardCardRef} id={`${uid}-route-card-${index}`} className="u318-card u318-card--award on" key={`${job.company}-${job.period}`} style={{ '--milestone-date': `"${milestoneDate(job.period)}"`, '--milestone-color': companyColor(job.company) }} type="button" onClick={() => onSelect(job)} aria-label={`${detailLabel}: ${job.role}, ${job.company}`}>
+          const mobileOrder = isMobile ? { order: displayIndex } : {};
+          const cardStyle = { ...mobileOrder, '--card-y': `${y}px`, '--route-x': `${(x / ROUTE_WIDTH) * 100}%`, '--milestone-date': `"${milestoneDate(job.period)}"`, '--milestone-color': companyColor(job.company) };
+          if (isAward) return <button ref={awardCardRef} id={`${uid}-route-card-${index}`} className="u318-card u318-card--award on" key={`${job.company}-${job.period}`} style={{ ...mobileOrder, '--milestone-date': `"${milestoneDate(job.period)}"`, '--milestone-color': companyColor(job.company) }} type="button" onClick={() => onSelect(job)} aria-label={`${detailLabel}: ${job.role}, ${job.company}`}>
             <span className="u318-award__face"><svg className="u318-award__trophy" viewBox="0 0 1024 1024" aria-hidden="true"><path d="M469 683h86v128h-86zM435 811h154c5 0 9 4 9 8v34H427v-34c0-4 4-8 8-8Z" fill="#ea9518" /><path d="M384 853h256a43 43 0 0 1 43 43v43H341v-43a43 43 0 0 1 43-43Z" fill="#6e4a32" /><path d="M213 256v85a43 43 0 0 0 86 0v-85h-86Zm-43-43h171v128a85 85 0 1 1-171 0V213Zm555 43v85a43 43 0 0 0 86 0v-85h-86Zm-43-43h171v128a85 85 0 1 1-171 0V213Z" fill="#f4ea2a" /><path d="M299 85h426a43 43 0 0 1 43 43v341a256 256 0 1 1-512 0V128a43 43 0 0 1 43-43Z" fill="#f2be45" /><path d="m512 469-100 53 19-112-81-79 112-16 50-102 50 102 112 16-81 79 19 112Z" fill="#fff2a0" /></svg><span className="u318-award__rank">2024</span><span className="u318-award__line" /><strong>{job.role}</strong><span className="u318-award__company-logo"><CompanyMark company={job.company} /></span></span>
           </button>;
           return <button id={`${uid}-route-card-${index}`} className={`u318-card u318-card--${cardSide} on`} key={`${job.company}-${job.period}`} style={cardStyle} type="button" onClick={() => onSelect(job)} aria-label={`${detailLabel}: ${job.role}, ${job.company}`}>
