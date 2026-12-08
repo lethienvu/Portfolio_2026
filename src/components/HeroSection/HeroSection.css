@@ -712,6 +712,7 @@
   }
   .hero__footer {
     grid-row: 3;
+    display: none;
   }
 }
 
