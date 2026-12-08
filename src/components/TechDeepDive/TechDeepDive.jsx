@@ -110,12 +110,25 @@ const HUMAN_SKILLS = {
     ]
   },
   en: {
-    title: 'Skills & knowledge', subtitle: 'Four core capability areas with clear application scope and proficiency signals for recruiters.',
+    title: 'Professional capabilities', subtitle: 'Four core capability areas that help recruiters quickly understand my expertise and how I create value in projects.',
     groups: [
       ['Software Development', 'Developing web applications and business systems, from interface design and feature development to data integration and optimization.', [['Java · Python · JavaScript', 'Business logic, data processing, and workflow automation.'], ['HTML · CSS · ReactJS', 'Responsive, component-based interfaces and SPAs.'], ['UI/UX with Figma · Affinity', 'Wireframes, user flows, and design-to-development handoff.'], ['REST APIs & Backend Integration', 'API integration, data flows, and client-side error handling.'], ['SQL Server · NoSQL', 'Operational queries, data optimization, and reporting.'], ['Git · GitHub', 'Source control, branches, and development collaboration.'], ['Playwright & AI-assisted Testing', 'Automation test design, debugging, and AI-assisted verification.']]],
-      ['Project Delivery', 'Turning business requirements into deployable and operable solutions.', [['Business Analysis & Requirements', 'Clarifying problems, scope, and solution specifications.'], ['Waterfall · Scrum · Agile', 'Applied pragmatically across delivery and ERP projects.'], ['Implementation Planning', 'Milestones, dependencies, risks, and handover plans.'], ['HR/ERP Rollout & User Training', 'Go-live support, training, and operational issue resolution.']]],
+      ['Project Delivery', 'Experience implementing ERP modules and applying the software development lifecycle from discovery to operations.', [
+        ['ERP modules I have implemented', 'ERP Modules', [['Customer Relationship Management (CRM)', 'Managing customer information, interactions, and journeys.'], ['Sales Order Management (SO)', 'Managing sales orders.'], ['Purchase Order Management (PO)', 'Managing purchase orders.'], ['Warehouse Management (WM)', 'Managing warehouse operations.'], ['Manufacturing (M)', 'Managing manufacturing operations.'], ['Asset Management (AM)', 'Managing assets.'], ['Finance & Accounting (FA)', 'Managing finance and accounting.'], ['Human Resources Management (HRM)', 'Managing human resources.']]],
+        ['Discovery & Requirements Analysis', 'Assessing AS-IS processes and defining TO-BE processes, scope, and acceptance criteria.'],
+        ['Implementation Planning', 'Defining milestones, dependencies, risks, and handover plans.'],
+        ['Software Solution Design', 'Turning business requirements into workflows, specifications, and suitable integration approaches.'],
+        ['Go-live & Operational Improvement', 'Supporting transition, resolving initial issues, and monitoring improvements after launch.']
+      ]],
       ['Applied AI & Intelligent Automation', 'Using AI intentionally with evaluation and verification.', [['Prompt Engineering', 'Structured prompts for analysis, documentation, and technical work.'], ['AI Output Evaluation & Verification', 'Source checks, logic review, and human review before use.'], ['Loop Engine & Human-in-the-Loop Design', 'Iterative workflows with checkpoints and clear AI/human accountability.'], ['Knowledge Base & RAG', 'Knowledge organization, retrieval, and grounded AI responses.'], ['AI Agents for Repetitive Work', 'Email, meeting notes, contracts, guides, and report-draft support.'], ['Software Development Acceleration', 'AI support for appropriate development tasks.'], ['Technical Solution Research', 'Faster investigation and comparison of technical options.'], ['Project Workflow Optimization', 'Standardizing and automating repetitive project steps.']]],
-      ['Professional Skills', 'Working effectively with teams, customers, and stakeholders.', [['Stakeholder Communication', 'Clear communication of requirements, options, and decisions.'], ['Problem Solving', 'Root-cause analysis, practical options, and outcome follow-up.'], ['Cross-functional Collaboration', 'Connecting business, technical, and user perspectives.'], ['User Training & Support', 'Guidance, feedback handling, and adoption support.']]]
+      ['Professional Skills', 'Working effectively with teams, customers, and stakeholders.', [
+        ['Stakeholder Communication', 'Communicating requirements, options, and project decisions clearly.'],
+        ['Problem Identification & Solving', 'Analyzing root causes, clarifying the problem, proposing practical options, and following up on outcomes.'],
+        ['Critical Thinking', 'Asking questions, checking assumptions, and evaluating options before making decisions.'],
+        ['Adaptability', 'Adjusting approaches to the product, project context, and changing priorities.'],
+        ['Product Thinking', 'Balancing user needs, business objectives, and technical feasibility.'],
+        ['Teamwork', 'Collaborating effectively with business, technical, and other stakeholders throughout delivery.']
+      ]]
     ]
   },
   ja: {
@@ -165,7 +178,7 @@ const IMPLEMENTATION_PROJECTS = {
     { name: 'Lichien Vietnam Paper Products', subtitle: 'HRM rollout for a paper mill, standardizing employee records, timekeeping, shift planning, and operational data.', logo: lichienLogo, projectIndex: 6 },
     { name: 'Haiphong Steel Flower', subtitle: 'HRM implementation for a production environment: process discovery, workflow configuration, and user enablement.', logo: steelFlowerLogo, projectIndex: 7 },
     { name: 'Tripod Vietnam', subtitle: 'Coordinated HRM rollout across two independent factories, balancing site-specific configuration with consistent reporting.', logo: tripodLogo, projectIndex: 8 },
-    { name: 'Saigon Wicker', subtitle: 'ERP discovery and delivery spanning CRM, sales, inventory, procurement, manufacturing, accounting, and HRM.', logo: saigonWickerLogo, projectIndex: 9 },
+    { name: 'Saigon Wicker', subtitle: 'ERP discovery and implementation consulting spanning CRM, sales, inventory, procurement, manufacturing, accounting, and HRM.', logo: saigonWickerLogo, projectIndex: 9 },
     { name: 'Viet Uc', subtitle: 'ERP consulting and implementation connecting CRM, sales, inventory, procurement, manufacturing, and accounting workflows.', logo: vietUcLogo, projectIndex: 10 },
     { name: 'Lotte Vietnam', subtitle: 'Implemented the Audit module, supporting activity monitoring and traceability within the system.', logo: lotteLogo },
   ],
@@ -224,8 +237,8 @@ function SoftwareDetail({ lang }) {
     en: [
       ['Front-end Development & UI Engineering', 'Building responsive, component-based web interfaces and SPAs with emphasis on user experience, reusability, and rendering performance.', ['HTML', 'CSS', 'JavaScript', 'ReactJS', 'UI/UX Design']],
       ['Back-end Development & System Integration', 'Implementing business logic, RESTful API integration, and data flows between system components.', ['Java', 'Python', 'RESTful API', 'SQL Server']],
-      ['Database Management & Query Optimization', 'Designing and optimizing queries for operational data, reporting, and large-scale system workloads.', ['SQL Server', 'NoSQL', 'Query Optimization']],
-      ['Test Automation & AI-Assisted Development', 'Managing source control and using AI-assisted tools for testing, debugging, and workflow automation.', ['Playwright', 'AI-Assisted Testing', 'Workflow Automation']],
+      ['Database Management & Query Optimization', 'Designing and optimizing data queries for system operations, business processes, and reporting.', ['SQL Server', 'NoSQL', 'Query Optimization']],
+      ['Test Automation & AI-Assisted Development', 'Managing source control, collaborating on development, and using AI-assisted tools for testing, debugging, and workflow automation.', ['Playwright', 'AI-Assisted Testing', 'Workflow Automation']],
     ],
     ja: [
       ['フロントエンド開発・UIエンジニアリング', 'レスポンシブで再利用可能なコンポーネントとSPAにより、ユーザー体験と表示性能を重視したWeb画面を構築します。', ['HTML', 'CSS', 'JavaScript', 'ReactJS', 'UI/UX Design']],

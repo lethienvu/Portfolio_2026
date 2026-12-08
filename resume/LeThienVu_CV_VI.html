@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lê Thiên Vũ — Software Engineer | ERP Implementation Specialist</title>
+<link rel="stylesheet" href="../src/styles/tokens.css">
+<style>
+/* Print-specific geometry and type sizes are separate from the website scale. */
+:root { --cv-body: 10pt; --cv-small: 9pt; --cv-heading: 11pt; --cv-name: 27pt; --cv-leading: 1.46; --cv-section-gap: 5mm; --cv-item-gap: 2.5mm; }
+@page { size: A4; margin: 0; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--color-white); color: var(--color-ink); font-family: Arial, sans-serif; font-size: var(--cv-body); line-height: var(--cv-leading); }
+.page { width: 210mm; min-height: 297mm; padding: 15mm 17mm 13mm; position: relative; }
+.page + .page { break-before: page; }
+h1 { margin: 0; font-size: var(--cv-name); line-height: 1.1; letter-spacing: .025em; }
+.role { margin: 2mm 0 3mm; font-size: var(--cv-heading); font-weight: 700; color: var(--color-accent-dark); }
+.contact { font-size: var(--cv-small); color: var(--color-ink-2); line-height: 1.7; }
+a { color: inherit; text-decoration: none; }
+a:hover { text-decoration: underline; }
+section { margin-top: var(--cv-section-gap); }
+h2 { font-size: var(--cv-heading); color: var(--color-accent-dark); letter-spacing: .06em; text-transform: uppercase; margin: 0 0 2.5mm; padding-bottom: 1.3mm; border-bottom: .3mm solid var(--color-slate-200); }
+h3 { font-size: var(--cv-body); margin: 0; }
+p { margin: 0 0 var(--cv-item-gap); }
+ul { margin: 1.5mm 0 0; padding-left: 4.2mm; }
+li { margin-bottom: 1.4mm; padding-left: .5mm; }
+.job + .job { margin-top: 3.5mm; }
+.job-heading { display: flex; justify-content: space-between; align-items: baseline; gap: 4mm; }
+.date { white-space: nowrap; font-size: var(--cv-small); color: var(--color-ink-2); }
+.company { font-weight: 700; }
+.job-title { margin-top: .5mm; font-weight: 700; }
+.skills p { margin-bottom: 1.6mm; }
+.project + .project { margin-top: 3mm; }
+.project h3 { color: var(--color-ink); }
+.project p { margin: 1mm 0 0; }
+.page-label { display: flex; justify-content: space-between; font-size: var(--cv-small); color: var(--color-ink-2); border-bottom: .3mm solid var(--color-slate-200); padding-bottom: 2mm; margin-bottom: 5mm; }
+.footer { position: absolute; bottom: 8mm; left: 17mm; right: 17mm; display: flex; justify-content: space-between; font-size: 8pt; color: var(--color-ink-2); }
+.job, .project, .education { break-inside: avoid; }
+@media screen { body { background: var(--color-slate-100); } .page { background: var(--color-white); margin: 5mm auto; box-shadow: var(--shadow-frosted-signature); } }
+@media screen and (max-width: 800px) { .page { width: auto; min-height: auto; margin: 0; padding: 7vw; } .job-heading { flex-wrap: wrap; gap: 0; } .footer { position: static; margin-top: 8mm; } }
+</style>
+</head>
+<body>
+<main>
+<article class="page" aria-label="CV trang 1">
+<header>
+<h1>LÊ THIÊN VŨ</h1>
+<p class="role">SOFTWARE ENGINEER | ERP IMPLEMENTATION SPECIALIST</p>
+<div class="contact">
+TP. Hồ Chí Minh · <a href="tel:+84945949065">0945 949 065</a> · <a href="mailto:lethienvu.se@gmail.com">lethienvu.se@gmail.com</a><br>
+<a href="https://lethienvu.github.io/Portfolio_FullStackDev/">Portfolio: lethienvu.github.io/Portfolio_FullStackDev</a> · <a href="https://github.com/lethienvu">GitHub: lethienvu</a><br>
+<a href="https://www.linkedin.com/in/lê-thiên-vũ-291219229/">LinkedIn: linkedin.com/in/lê-thiên-vũ-291219229</a>
+</div>
+</header>
+<section>
+<h2>Hồ sơ chuyên môn</h2>
+<p>Kỹ sư phần mềm với hơn 3 năm kinh nghiệm phát triển và triển khai hệ thống ERP/HRM. Kết hợp năng lực JavaScript, Java, SQL Server và thiết kế UI/UX với kinh nghiệm khảo sát nghiệp vụ, tư vấn giải pháp, đào tạo người dùng và xử lý vấn đề vận hành. Đã điều phối triển khai Paradise HR cho hơn 10 doanh nghiệp, thuộc hệ thống phục vụ 14.000+ người dùng; đảm nhiệm vai trò Team Leader trong nhóm phát triển Vào Ca gồm 6 thành viên.</p>
+<p>Tìm kiếm cơ hội phát triển phần mềm hoặc triển khai ERP, phát huy thế mạnh kết nối yêu cầu kinh doanh với giải pháp kỹ thuật và đồng hành lâu dài cùng đội ngũ.</p>
+</section>
+<section class="skills">
+<h2>Năng lực cốt lõi</h2>
+<p><strong>Phát triển phần mềm:</strong> JavaScript (Vanilla JS), HTML5, CSS3, Java, REST API; kiến trúc SPA, WebView, PWA; React qua dự án portfolio cá nhân.</p>
+<p><strong>Dữ liệu & hiệu năng:</strong> SQL Server, T-SQL, stored procedures; tối ưu truy vấn, báo cáo, rendering, caching và xử lý bất đồng bộ.</p>
+<p><strong>Triển khai ERP/HRM:</strong> Khảo sát, phân tích yêu cầu, đặc tả nghiệp vụ, tư vấn giải pháp, cấu hình hệ thống, chuyển đổi dữ liệu, đào tạo và hỗ trợ onsite.</p>
+<p><strong>Điều phối & công cụ:</strong> Quản lý tiến độ, phối hợp khách hàng và đội phát triển; Figma, Git/GitHub; AI Agent/LLM hỗ trợ tài liệu và testcase, có rà soát kết quả.</p>
+</section>
+<section>
+<h2>Kinh nghiệm làm việc</h2>
+<div class="job">
+<div class="job-heading"><h3 class="company">CÔNG TY CỔ PHẦN ASOFT</h3><span class="date">06/2026 – 10/2026</span></div>
+<p class="job-title">Nhân viên Cố vấn & Thực thi Dự án</p>
+<ul>
+<li>Phụ trách chính giai đoạn khảo sát và xây dựng giải pháp ERP tại <strong>Saigon Wicker</strong>: làm việc đa phòng ban, hệ thống hóa yêu cầu, xây dựng luồng nghiệp vụ và trao đổi thống nhất phương án trước khi bàn giao.</li>
+<li>Khảo sát, phân tích và tư vấn giải pháp cho <strong>Việt Úc</strong>; kết nối nhu cầu CRM, Bán hàng, Mua hàng, Kho, Sản xuất và Kế toán theo đặc thù doanh nghiệp.</li>
+<li>Hỗ trợ triển khai, tư vấn và đào tạo onsite tại <strong>GENEPA, DBW, TRUNG THÀNH SILLWELL</strong> và các khách hàng khác.</li>
+</ul>
+</div>
+<div class="job">
+<div class="job-heading"><h3 class="company">CÔNG TY TNHH GIẢI PHÁP PHẦN MỀM VIỆT TÍN</h3><span class="date">06/2023 – 05/2026</span></div>
+<div class="job-heading"><p class="job-title">Trưởng nhóm Phát triển & Triển khai Dự án</p><span class="date">07/2024 – 05/2026</span></div>
+<ul>
+<li>Điều phối triển khai Paradise HR cho <strong>10+ doanh nghiệp</strong>, gồm Lotte, Nidec, Detmold và Tripod; hệ thống phục vụ tổng cộng <strong>14.000+ người dùng</strong>.</li>
+<li>Phân tích và chuyển đổi yêu cầu HRM thành đặc tả kỹ thuật; phối hợp đội phát triển, theo dõi tiến độ và hỗ trợ xử lý vấn đề trong các kỳ chốt lương.</li>
+<li>Dẫn dắt nhóm phát triển <strong>Vào Ca gồm 6 thành viên</strong>; kết hợp công việc phát triển sản phẩm với triển khai và hỗ trợ khách hàng.</li>
+</ul>
+</div>
+</section>
+<div class="footer"><span>Lê Thiên Vũ · Software Engineering & ERP Delivery</span><span>1 / 2</span></div>
+</article>
+<article class="page" aria-label="CV trang 2">
+<div class="page-label"><strong>LÊ THIÊN VŨ</strong><span>lethienvu.se@gmail.com · 0945 949 065</span></div>
+<section style="margin-top:0">
+<h2>Kinh nghiệm làm việc · tiếp theo</h2>
+<div class="job">
+<p class="company">CÔNG TY TNHH GIẢI PHÁP PHẦN MỀM VIỆT TÍN</p>
+<div class="job-heading"><h3>Nhân viên Triển khai & Phát triển Phần mềm</h3><span class="date">08/2023 – 06/2024</span></div>
+<ul>
+<li>Phát triển giao diện và logic nghiệp vụ trong hệ sinh thái Paradise HR; tổ chức HTML, CSS và JavaScript thuần theo component để tái sử dụng, bảo trì và tùy chỉnh.</li>
+<li>Tối ưu thao tác DOM, caching, xử lý bất đồng bộ và truy vấn T-SQL/stored procedures phục vụ báo cáo; hỗ trợ chuyển đổi dữ liệu, cấu hình phân ca và tính công.</li>
+<li>Phối hợp phân tích nguyên nhân, sửa lỗi và hỗ trợ khách hàng trong quá trình triển khai, vận hành hệ thống.</li>
+</ul>
+</div>
+<div class="job">
+<div class="job-heading"><h3>Thực tập sinh Kỹ sư Phần mềm</h3><span class="date">06/2023 – 07/2023</span></div>
+<p>Tìm hiểu kiến trúc và quy trình phát triển phần mềm doanh nghiệp; hỗ trợ phát triển tính năng cơ bản và sửa lỗi Paradise HR.</p>
+</div>
+</section>
+<section>
+<h2>Dự án & đóng góp tiêu biểu</h2>
+<div class="project">
+<h3>Paradise HR — UI/UX & Frontend Engineering</h3>
+<p>Tái xây dựng giao diện Mobile App bằng WebView; cải thiện tổ chức thông tin và tối ưu cập nhật giao diện bằng JavaScript thuần. Bộ giao diện Mobile mới được triển khai đến khoảng <strong>2.000 người dùng</strong>. Phát triển nền tảng UI component cho Website theo hướng tái sử dụng và mở rộng.</p>
+</div>
+<div class="project">
+<h3>Chấm công GPS — Paradise HR & Vào Ca</h3>
+<p>Trực tiếp phát triển mới chức năng và giao diện: cấu hình địa điểm, điều kiện xác thực GPS/khuôn mặt, hiển thị trạng thái trên bản đồ và phản hồi kết quả chấm công. Đưa chức năng vào <strong>hai sản phẩm</strong>.</p>
+</div>
+<div class="project">
+<h3>Đăng ký & phê duyệt nghỉ phép — Web / Mobile / POS</h3>
+<p>Trực tiếp phát triển và triển khai quy trình tạo yêu cầu, theo dõi trạng thái, lịch sử và phê duyệt nghỉ phép; kết nối trải nghiệm nhân viên và người quản lý trên ba nền tảng.</p>
+</div>
+<div class="project">
+<h3>Paradise Hiring — Phân hệ tuyển dụng</h3>
+<p>Tham gia phát triển luồng yêu cầu nhân sự, phê duyệt, lập kế hoạch, quản lý ứng viên và điều phối phỏng vấn; hỗ trợ các quy trình tuyển lao động trực tiếp và nhân sự văn phòng.</p>
+</div>
+<div class="project">
+<h3>Vào Ca — Website giới thiệu sản phẩm</h3>
+<p>Xây dựng toàn bộ website bằng HTML, CSS và JavaScript: tổ chức nội dung sản phẩm, bố cục responsive, chuyển theme và tab tính năng hỗ trợ bàn phím.</p>
+</div>
+</section>
+<section class="education">
+<h2>Học vấn</h2>
+<div class="job-heading"><h3>TRƯỜNG ĐẠI HỌC SÀI GÒN (SGU)</h3><span class="date">06/2019 – 11/2024</span></div>
+<p>Chuyên ngành Kỹ thuật Phần mềm</p>
+</section>
+<section>
+<h2>Giải thưởng</h2>
+<p><strong>Nhân viên xuất sắc năm 2024 — Việt Tín Software.</strong> Ghi nhận đóng góp trong triển khai Paradise HR, cải tiến quy trình và nâng cao chất lượng sản phẩm.</p>
+</section>
+<div class="footer"><a href="https://lethienvu.github.io/Portfolio_FullStackDev/">Portfolio · Dự án, giao diện và case studies chi tiết</a><span>2 / 2</span></div>
+</article>
+</main>
+</body>
+</html>

@@ -18,9 +18,9 @@ import { createPortal } from 'react-dom';
 import { projectEvidence } from './projectEvidence.js';
 import originalTitles from './projectTitles.json';
 import aiPreview from '../../assets/ai_knowledge.webp';
-const titles = Object.fromEntries(Object.entries(originalTitles).map(([locale, values]) => [locale, [...values.slice(0, 11), 'AI Agent Engineering & ERP Knowledge Base']]));
+const titles = Object.fromEntries(Object.entries(originalTitles).map(([locale, values]) => [locale, [...values.slice(0, 11), locale === 'vi' ? 'Kỹ thuật AI Agent & Cơ sở tri thức ERP' : 'AI Agent Engineering & ERP Knowledge Base']]));
 import EditorialProjectCard from './EditorialProjectCard.jsx';
-import { projectCardCopy } from './projectCardCopy.js';
+import { projectCardCopy, projectCardCopyEn } from './projectCardCopy.js';
 
 const IMAGES = [paradisePreview, gpsPreview, vaoCaPreview, vaoCaLandingPreview, leavePreview, hiringPreview, lichienLogo, steelFlowerLogo, tripodLogo, saigonWickerLogo, vietUcLogo, aiPreview];
 const VISIBLE_PROJECTS = [...projectEvidence.slice(0, 11), { value: { vi: 'AI Agent và cơ sở tri thức ERP phục vụ tra cứu, phân tích nghiệp vụ.', en: 'AI agents and an ERP knowledge base for information retrieval and business analysis.', ja: '業務調査と情報検索に活用するAIエージェントおよびERPナレッジベース。', zh: '用于信息检索与业务分析的AI智能体和ERP知识库。' } }];
@@ -46,7 +46,7 @@ const COPY = {
     view: 'Xem chi tiết dự án', close: 'Đóng chi tiết dự án', role: 'Vai trò của tôi', contribution: 'Đóng góp cá nhân',
     sections: ['Tổng quan', 'Vai trò của tôi', 'Thách thức', 'Giải pháp & quyết định', 'Kết quả', 'Bằng chứng'],
     groups: ['Tham gia, thực hiện các dự án phát triển ứng dụng web - app', 'Trực tiếp triển khai các dự án ERP, HRM'],
-    software: 'Sản phẩm phần mềm', implementation: 'Triển khai ERP', skills: 'Năng lực có nguồn',
+    software: 'Sản phẩm phần mềm', implementation: 'Triển khai ERP/HRM', skills: 'Năng lực có nguồn',
     pending: 'Dự án đã triển khai', missingRole: 'Tham gia triển khai theo vai trò kỹ thuật và nghiệp vụ.',
     missingContribution: 'Cấu hình, hỗ trợ triển khai và phối hợp bàn giao cho khách hàng.',
     missingChallenge: 'Đáp ứng yêu cầu vận hành của dự án.',
@@ -65,7 +65,7 @@ const COPY = {
     view: 'View project details', close: 'Close project details', role: 'My role', contribution: 'Personal contribution',
     sections: ['Overview', 'My Role', 'Challenge', 'Solution & Decisions', 'Outcomes', 'Evidence'],
     groups: ['Participation in web and app development projects', 'Direct implementation of ERP and HRM projects'],
-    software: 'Software product', implementation: 'HRM / ERP implementation', skills: 'Source-backed capabilities',
+    software: 'Software product', implementation: 'ERP/HRM implementation', skills: 'Source-backed capabilities',
     pending: 'Implemented project', missingRole: 'Contributed through technical and business analysis responsibilities.',
     missingContribution: 'Configured, supported implementation and coordinated delivery with the client.',
     missingChallenge: 'Addressed the operational requirements of the project.',
@@ -255,7 +255,7 @@ export default function CaseStudies() {
         </div>
         <div className="case-studies__filters" role="group" aria-label={locale === 'vi' ? 'Lọc dự án' : locale === 'ja' ? 'プロジェクトを絞り込む' : locale === 'zh' ? '筛选项目' : 'Filter projects'}>
           {['all', 'software', 'implementation'].map((value, index) => {
-            const filterLabels = locale === 'vi' ? ['Tất cả', 'Phát triển phần mềm', 'Triển khai ERP']
+            const filterLabels = locale === 'vi' ? ['Tất cả', 'Phát triển phần mềm', 'Triển khai ERP/HRM']
               : locale === 'ja' ? ['すべて', 'ソフトウェア開発', 'ERP/HRM導入']
               : locale === 'zh' ? ['全部', '软件开发', 'ERP/HRM实施']
               : ['All', 'Software development', 'ERP/HRM implementation'];
@@ -264,7 +264,7 @@ export default function CaseStudies() {
         </div>
       </header>
       <div id="project-grid" className="case-studies__grid">
-        {PROJECT_ORDER.filter(index => filter === 'all' || (filter === 'software' ? isSoftware(index) : !isSoftware(index))).map(index => { const project = VISIBLE_PROJECTS[index]; return <EditorialProjectCard key={titles.en[index]} index={index} title={titles[locale][index]} image={IMAGES[index]} category={isSoftware(index) ? copy.software : copy.implementation} summary={text(project.value)} role={role(project)} contribution={text(project.contribution) || copy.missingContribution} {...(locale === 'vi' ? projectCardCopy[index] : {})} copy={copy} onOpen={(event) => { openerRef.current = event.currentTarget; setIsClosing(false); setFrameStatus('loading'); setActiveIndex(index); }} />; })}
+        {PROJECT_ORDER.filter(index => filter === 'all' || (filter === 'software' ? isSoftware(index) : !isSoftware(index))).map(index => { const project = VISIBLE_PROJECTS[index]; return <EditorialProjectCard key={titles.en[index]} index={index} title={titles[locale][index]} image={IMAGES[index]} category={isSoftware(index) ? copy.software : copy.implementation} summary={text(project.value)} role={role(project)} contribution={text(project.contribution) || copy.missingContribution} {...(locale === 'vi' ? projectCardCopy[index] : locale === 'en' ? projectCardCopyEn[index] : {})} copy={copy} onOpen={(event) => { openerRef.current = event.currentTarget; setIsClosing(false); setFrameStatus('loading'); setActiveIndex(index); }} />; })}
       </div>
     </div>
     {item && createPortal(<div className={`case-study-dialog${EMBEDDED_CASES[activeIndex] ? ' case-study-dialog--embedded' : ''}`} data-project-index={activeIndex} data-state={isClosing ? 'closing' : 'open'} onAnimationEnd={(event) => { if (event.target === event.currentTarget && isClosing) finishClose(); }} lang={locale} ref={dialogRef} role="dialog" aria-modal="true" aria-labelledby="project-navigation-title" onMouseDown={(event) => { if (event.target === event.currentTarget) closeDialog(); }}>
@@ -285,7 +285,7 @@ export default function CaseStudies() {
         <div className="case-study-dialog__content">
           {EMBEDDED_CASES[activeIndex] ? <>{frameStatus !== 'ready' && <div className="case-study-dialog__frame-status" role="status">{frameStatus === 'error'
             ? (locale === 'vi' ? 'Không tải được nội dung. Đóng và mở lại để thử lại.' : locale === 'ja' ? 'コンテンツを読み込めません。閉じて再度開いてください。' : locale === 'zh' ? '无法加载内容。请关闭后重新打开。' : 'Content unavailable. Close and reopen to retry.')
-            : (locale === 'vi' ? 'Đang tải dự án…' : locale === 'ja' ? 'プロジェクトを読み込んでいます…' : locale === 'zh' ? '正在加载项目…' : 'Loading project…')}</div>}<iframe key={activeIndex} ref={frameRef} className="case-study-dialog__frame" title={titles[locale][activeIndex]} src={`${import.meta.env.BASE_URL}case-studies/${EMBEDDED_CASES[activeIndex].file}`} onLoad={bindFrame} onError={() => setFrameStatus('error')} style={{ visibility: frameStatus === 'ready' ? 'visible' : 'hidden' }} /></> : <CaseStudyReader key={activeIndex} index={activeIndex} item={item} title={titles[locale][activeIndex]} image={IMAGES[activeIndex]} locale={locale} />}
+            : (locale === 'vi' ? 'Đang tải dự án…' : locale === 'ja' ? 'プロジェクトを読み込んでいます…' : locale === 'zh' ? '正在加载项目…' : 'Loading project…')}</div>}<iframe key={`${activeIndex}-${locale}`} ref={frameRef} className="case-study-dialog__frame" title={titles[locale][activeIndex]} src={`${import.meta.env.BASE_URL}case-studies/${EMBEDDED_CASES[activeIndex].file}?lang=${locale}`} onLoad={bindFrame} onError={() => setFrameStatus('error')} style={{ visibility: frameStatus === 'ready' ? 'visible' : 'hidden' }} /></> : <CaseStudyReader key={activeIndex} index={activeIndex} item={item} title={titles[locale][activeIndex]} image={IMAGES[activeIndex]} locale={locale} />}
         </div>
       </div>
       <button ref={closeRef} type="button" className="case-study-dialog__close" onClick={closeDialog} aria-label={copy.close}><img className="case-study-dialog__control-icon" src={`${import.meta.env.BASE_URL}svg_close-sm.svg`} alt="" aria-hidden="true" /></button>

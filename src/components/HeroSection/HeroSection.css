@@ -16,7 +16,7 @@
   z-index: 0;
   content: '';
   pointer-events: none;
-  background: linear-gradient(var(--color-white-80), var(--color-white-80)), url('../../assets/heroBg.webp') center / cover no-repeat;
+  background: linear-gradient(var(--color-white-90), var(--color-white-90)), url('../../assets/heroBg.webp') center / cover no-repeat;
 }
 
 .hero__inner {

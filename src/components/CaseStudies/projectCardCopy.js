@@ -1,4 +1,4 @@
-// Vietnamese card copy supplied by the project owner; scoped to card presentation.
+// Parallel Vietnamese/English card copy; keep each index aligned across languages.
 export const projectCardCopy = [
   {
     title: 'Paradise HR — Hệ thống quản trị nhân sự',
@@ -40,6 +40,51 @@ export const projectCardCopy = [
     category: 'RECRUITMENT / HRM',
     summary: 'Phát triển phân hệ số hóa quy trình tuyển dụng từ yêu cầu nhân sự, phê duyệt đến quản lý ứng viên và tổ chức phỏng vấn.',
     role: 'Software Developer · Phát triển phân hệ',
+    highlight: 'Recruitment Workflow & Business Logic.',
+  },
+];
+
+export const projectCardCopyEn = [
+  {
+    title: 'Paradise HR — Human Resources Management System',
+    category: 'WEB & MOBILE / HRM',
+    summary: 'Refreshed the web and mobile experience, optimized frontend performance, and built a maintainable, extensible UI structure.',
+    role: 'UI/UX Design · Frontend Engineering',
+    highlight: 'Mobile app deployed to approximately 2,000 users.',
+  },
+  {
+    title: 'GPS Attendance — Location-based Verification',
+    category: 'FEATURE DEVELOPMENT / HRM',
+    summary: 'Developed GPS attendance functionality with location setup, verification checks, and immediate results on mobile devices.',
+    role: 'Direct feature & interface development',
+    highlight: 'Integrated into Paradise HR and Vào Ca.',
+  },
+  {
+    title: 'Vào Ca — Human Resources Management Application',
+    category: 'MOBILE APPLICATION / HRM',
+    summary: 'An application supporting human resources management, attendance, and HRM workflows in the Paradise HR ecosystem.',
+    role: 'Team Leader · 6-member development team',
+    highlight: 'Team Leadership & Product Development.',
+  },
+  {
+    title: 'Vào Ca — Product Website',
+    category: 'WEBSITE / FRONTEND',
+    summary: 'Built a responsive website, organized content, and presented HRM solutions around the customer’s product discovery journey.',
+    role: 'Website Development · UI/UX & Frontend',
+    highlight: 'Website launched and in operation.',
+  },
+  {
+    title: 'Multi-platform Leave Request System',
+    category: 'WEB / MOBILE / POS',
+    summary: 'Developed and implemented leave request, tracking, and approval workflows across three platforms for enterprise use.',
+    role: 'Software Developer & Implementer',
+    highlight: 'Deployed for customer use.',
+  },
+  {
+    title: 'Paradise Hiring — Recruitment Module',
+    category: 'RECRUITMENT / HRM',
+    summary: 'Developed a module digitizing recruitment from staffing requests and approvals to candidate management and interview scheduling.',
+    role: 'Software Developer · Module development',
     highlight: 'Recruitment Workflow & Business Logic.',
   },
 ];
