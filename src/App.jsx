@@ -119,7 +119,7 @@ function PortfolioNavigation() {
 
   return (
     <>
-      <header className="top-menubar" aria-label="Portfolio navigation">
+      <header className="top-menubar" aria-label="Portfolio navigation" style={{ backdropFilter: 'blur(10px)', WebkitBackdropFilter: 'blur(10px)' }}>
         <div className="top-menubar__content">
           <a className="top-menubar__brand" href="#hero" aria-label="Lê Thiên Vũ — Giới thiệu">
             <img src={`${import.meta.env.BASE_URL}vu-logo-mark.svg`} alt="" width="28" height="28" />
