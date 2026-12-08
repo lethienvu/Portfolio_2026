@@ -76,7 +76,7 @@ html[data-theme="dark"] .experience-route .u318-dot { fill: var(--color-surface)
     height: auto;
     display: grid;
     gap: var(--space-5);
-    padding-left: calc(64px + var(--route-card-gap));
+    /* padding-left: calc(64px + var(--route-card-gap)); */
   }
   .experience-route .u318-milestone-dot,
   .experience-route .u318-milestone-date { display: none; }

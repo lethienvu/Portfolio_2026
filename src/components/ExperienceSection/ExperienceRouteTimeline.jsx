@@ -185,9 +185,30 @@ const companyPhasePaths = routePoints.slice(1).map((point, index) => {
           </button>;
   };
 
-  return <div className="u318 experience-route" aria-label={label}>
+  return <div className={`u318 experience-route${isMobile ? ' u318--mobile-track' : ''}`} aria-label={label}>
     {isMobile && <style>{`
       @media (max-width: 760px) {
+        /* Reset only the mobile stage: desktop map gutters and fixed dimensions
+           must not be inherited by the vertical timeline. */
+        .u318.experience-route.u318--mobile-track,
+        .u318--mobile-track > .u318-sc,
+        .u318--mobile-track .u318-map.u318-map--mobile-track {
+          display: block !important;
+          width: 100% !important;
+          min-width: 0 !important;
+          max-width: 100% !important;
+          height: auto !important;
+          min-height: 0 !important;
+          max-height: none !important;
+          margin-inline: 0 !important;
+          padding-inline: 0 !important;
+          box-sizing: border-box;
+        }
+        .u318--mobile-track > .u318-sc,
+        .u318--mobile-track .u318-map.u318-map--mobile-track {
+          overflow: visible;
+          padding-block: 0 !important;
+        }
         .u318-map--mobile-track::before,
         .u318-map--mobile-track::after { content: none !important; }
         .u318-map--mobile-track .u318-mobile-track {
@@ -197,6 +218,7 @@ const companyPhasePaths = routePoints.slice(1).map((point, index) => {
           gap: var(--mobile-row-gap);
           width: 100%;
           min-width: 0;
+          padding-inline: 4px 0;
           box-sizing: border-box;
         }
         .u318-map--mobile-track .u318-mobile-row {
@@ -237,16 +259,29 @@ const companyPhasePaths = routePoints.slice(1).map((point, index) => {
         }
         .u318-map--mobile-track .u318-mobile-row > .u318-card {
           grid-column: 2;
-          position: relative;
-          inset: auto;
-          margin: 0;
+          position: relative !important;
+          inset: auto !important;
+          margin: 0 !important;
+          width: 100% !important;
+          min-width: 0 !important;
+          max-width: 100% !important;
+          box-sizing: border-box;
+          transform: none !important;
+          justify-self: stretch;
+        }
+        .u318-map--mobile-track .u318-card__role,
+        .u318-map--mobile-track .u318-card__company,
+        .u318-map--mobile-track .u318-card__period,
+        .u318-map--mobile-track .u318-award__face strong {
+          min-width: 0;
+          white-space: normal;
+          overflow-wrap: anywhere;
+        }
+        .u318-map--mobile-track .u318-award__face {
           min-width: 0;
           max-width: 100%;
           box-sizing: border-box;
-          transform: none;
-          justify-self: start;
         }
-        .u318-map--mobile-track .u318-mobile-row > .u318-card:not(.u318-card--award) { width: 100%; }
         /* Replace the old mobile pseudo-element markers with the aligned rail dots. */
         .u318-map--mobile-track .u318-mobile-row > .u318-card::before,
         .u318-map--mobile-track .u318-mobile-row > .u318-card::after { content: none !important; }
@@ -269,7 +304,7 @@ const companyPhasePaths = routePoints.slice(1).map((point, index) => {
         {routePoints.map(([x, y], index) => <span id={`${uid}-route-stop-${index}`} key={`dot-${index}`} className="u318-stop u318-milestone-dot on" aria-hidden="true" style={{ left: `${(x / ROUTE_WIDTH) * 100}%`, top: `${y}px`, '--milestone-color': nodeColor(routeNodes[index]) }} />)}
         {routePoints.map(([x, y], index) => <span key={`date-${index}`} className="u318-milestone-date" style={{ left: `${(x / ROUTE_WIDTH) * 100}%`, top: `${y}px` }}>{routeNodes[index].date}</span>)}
         </>}
-        <div className="u318-endpoint-dates">{routeNodes.filter((node) => node.jobIndex === undefined).map((node) => <span key={node.date} style={{ '--milestone-color': nodeColor(node) }}>{node.date}</span>)}</div>
+        {!isMobile && <div className="u318-endpoint-dates">{routeNodes.filter((node) => node.jobIndex === undefined).map((node) => <span key={node.date} style={{ '--milestone-color': nodeColor(node) }}>{node.date}</span>)}</div>}
         {isMobile ? (
           <div className="u318-mobile-track">
             {displayJobs.map((entry) => (
