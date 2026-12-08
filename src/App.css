@@ -575,9 +575,9 @@
 }
 
 @media (max-width: 480px) {
-  .footer__inner {
+  /* .footer__inner {
     grid-template-columns: 1fr;
-  }
+  } */
 
   .footer__contact {
     justify-self: start;
