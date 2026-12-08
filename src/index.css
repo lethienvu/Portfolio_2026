@@ -48,12 +48,25 @@ html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
 :focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
 body {
   font-family: var(--font-body);
-  background: var(--portfolio-bg-gradient, var(--color-bg));
+  background: var(--neutral-0);
   color: var(--color-ink);
   font-size: var(--text-xl);
   line-height: var(--leading-base);
   transition: background 360ms ease, color 240ms ease;
 }
+
+html {
+    background-color: var(--color-bg);
+    color-scheme: light;
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+}
+
+body {
+    background-color: var(--color-bg);
+    background-image: var(--portfolio-bg-gradient, none);
+}
+
 a { color: var(--color-accent); text-decoration: none; }
 img { max-width: 100%; display: block; }
 ul, ol { list-style: none; }
