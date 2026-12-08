@@ -1,11 +1,18 @@
 /* eslint-disable react-refresh/only-export-components */
-import { createContext, useContext, useState } from 'react';
+import { createContext, useContext, useRef, useState } from 'react';
 import vi from './vi';
-import en from './en';
-import ja from './ja';
-import zh from './zh';
+const loaders = { en: () => import('./en.js'), ja: () => import('./ja.js'), zh: () => import('./zh.js') };
+const translations = { vi };
+const pending = {};
 
-const TRANSLATIONS = { vi, en, ja, zh };
+function loadLanguage(lang) {
+  if (translations[lang]) return Promise.resolve(translations[lang]);
+  if (!loaders[lang]) return Promise.reject(new Error('Unsupported language'));
+  return pending[lang] ||= loaders[lang]().then(module => {
+    translations[lang] = module.default;
+    return module.default;
+  }).catch(error => { delete pending[lang]; throw error; });
+}
 
 const LanguageContext = createContext(null);
 
@@ -16,23 +23,44 @@ const LanguageContext = createContext(null);
  * setLang: switches between languages
  */
 export function LanguageProvider({ children }) {
-  const [lang, setLang] = useState('vi');
+  const [lang, commitLang] = useState('vi');
+  const [isLanguageLoading, setIsLanguageLoading] = useState(false);
+  const [languageError, setLanguageError] = useState(false);
+  const request = useRef(0);
+
+  const setLang = async (next) => {
+    const current = ++request.current;
+    setLanguageError(false);
+    setIsLanguageLoading(true);
+    try {
+      await loadLanguage(next);
+      if (current === request.current) commitLang(next);
+    } catch {
+      if (current === request.current) setLanguageError(true);
+    } finally {
+      if (current === request.current) setIsLanguageLoading(false);
+    }
+  };
 
   // Keep toggleLang for compatibility if used elsewhere, but ideally we use setLang
   const toggleLang = () => {
-    setLang(prev => (prev === 'vi' ? 'en' : 'vi'));
+    setLang(lang === 'vi' ? 'en' : 'vi');
   };
 
   const value = {
     lang,
     setLang,
     toggleLang,
-    t: TRANSLATIONS[lang],
+    t: translations[lang],
+    isLanguageLoading,
+    languageError,
   };
 
   return (
     <LanguageContext.Provider value={value}>
       {children}
+      <span className="sr-only" role="status">{isLanguageLoading ? 'Loading language…' : ''}</span>
+      {languageError && <div className="language-load-error" role="alert">{lang === 'vi' ? 'Không thể tải ngôn ngữ. Vui lòng chọn lại.' : 'Could not load language. Please select it again.'}</div>}
     </LanguageContext.Provider>
   );
 }

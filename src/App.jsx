@@ -1,5 +1,7 @@
-import { useState, lazy, Suspense, useEffect, useRef } from "react";
+import { useState, lazy, useEffect } from "react";
 import "./App.css";
+import DeferredSection from "./components/DeferredSection.jsx";
+import { navigateToSection } from "./hooks/sectionNavigation.js";
 import { useLanguage } from "./i18n/LanguageContext.jsx";
 import { useScrollAnimation } from "./hooks/useScrollAnimation.js";
 import HeroSection from "./components/HeroSection/HeroSection";
@@ -13,41 +15,6 @@ const ClientsAndProducts = lazy(() => import("./components/ClientsAndProducts/Cl
 const CaseStudies = lazy(() => import("./components/CaseStudies/CaseStudies"));
 const ContactSection = lazy(() => import("./components/ContactSection/ContactSection"));
 
-
-function SectionFallback() {
-  return (
-    <div style={{ minHeight: "200px", display: "flex", alignItems: "center", justifyContent: "center" }}>
-      <div className="section-loader" style={{ width: "28px", height: "28px", border: "2px solid rgba(255,255,255,0.1)", borderTopColor: "var(--accent, #6366f1)", borderRadius: "50%", animation: "spin 0.8s linear infinite" }} />
-    </div>
-  );
-}
-
-// Defer loading below-the-fold chunks until their section approaches the viewport.
-function DeferredSection({ children, minHeight = "200px" }) {
-  const [shouldRender, setShouldRender] = useState(false);
-  const placeholderRef = useRef(null);
-
-  useEffect(() => {
-    const element = placeholderRef.current;
-    if (!element) return undefined;
-
-    const observer = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) {
-        setShouldRender(true);
-        observer.disconnect();
-      }
-    }, { rootMargin: "600px 0px" });
-
-    observer.observe(element);
-    return () => observer.disconnect();
-  }, []);
-
-  return (
-    <div ref={placeholderRef} style={{ minHeight }}>
-      {shouldRender ? <Suspense fallback={<SectionFallback />}>{children}</Suspense> : null}
-    </div>
-  );
-}
 
 function Footer() {
   const { t } = useLanguage();
@@ -114,7 +81,7 @@ function PortfolioNavigation() {
 
   const navigateMobile = (id) => {
     setIsMobileMenuOpen(false);
-    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+    navigateToSection(id);
   };
 
   return (
@@ -188,6 +155,27 @@ export default function App() {
   const { lang } = useLanguage();
 
   useEffect(() => {
+    const onHash = () => {
+      const id = window.location.hash.slice(1);
+      if (id) navigateToSection(id);
+    };
+    const onLink = (event) => {
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const link = event.target.closest('a[href^="#"]');
+      const id = link?.getAttribute('href').slice(1);
+      if (id && document.getElementById(id)) {
+        event.preventDefault();
+        history.pushState(null, '', `#${id}`);
+        navigateToSection(id);
+      }
+    };
+    onHash();
+    window.addEventListener('hashchange', onHash);
+    document.addEventListener('click', onLink);
+    return () => { window.removeEventListener('hashchange', onHash); document.removeEventListener('click', onLink); };
+  }, []);
+
+  useEffect(() => {
     document.documentElement.lang = lang;
   }, [lang]);
 
@@ -210,24 +198,24 @@ export default function App() {
         <main id="main-content">
           <HeroSection />
 
-          <div className="portfolio-zone portfolio-zone--clients" aria-label="Clients and products">
-            <DeferredSection minHeight="450px"><ClientsAndProducts /></DeferredSection>
+          <div id="clients-products" className="portfolio-zone portfolio-zone--clients" aria-label="Clients and products">
+            <DeferredSection variant="clients" targetId="clients-products"><ClientsAndProducts /></DeferredSection>
           </div>
 
           <div id="skills-knowledge" className="portfolio-zone portfolio-zone--skills" aria-label="Skills and knowledge">
-            <DeferredSection minHeight="500px"><TechDeepDive /></DeferredSection>
+            <DeferredSection variant="cards" targetId="skills-knowledge"><TechDeepDive /></DeferredSection>
           </div>
 
           <div id="experience" className="portfolio-zone portfolio-zone--experience">
-            <DeferredSection minHeight="700px"><ExperienceSection /></DeferredSection>
+            <DeferredSection variant="timeline" targetId="experience"><ExperienceSection /></DeferredSection>
           </div>
 
           <div id="featured-projects" className="portfolio-zone portfolio-zone--projects" aria-label="Featured projects">
-            <DeferredSection minHeight="900px"><CaseStudies /></DeferredSection>
+            <DeferredSection variant="projects" targetId="featured-projects"><CaseStudies /></DeferredSection>
           </div>
 
           <div id="contact" className="portfolio-zone portfolio-zone--contact">
-            <DeferredSection minHeight="650px"><ContactSection /></DeferredSection>
+            <DeferredSection variant="contact" targetId="contact"><ContactSection /></DeferredSection>
           </div>
 
           <Footer />

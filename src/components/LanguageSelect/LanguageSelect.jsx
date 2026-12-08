@@ -16,7 +16,7 @@ function CheckIcon() {
 }
 
 export default function LanguageSelect() {
-  const { lang, setLang } = useLanguage();
+  const { lang, setLang, isLanguageLoading } = useLanguage();
   const languageLabel = lang === "vi" ? "Chọn ngôn ngữ hiển thị"
     : lang === "ja" ? "表示言語を選択"
     : lang === "zh" ? "选择显示语言"
@@ -102,7 +102,7 @@ export default function LanguageSelect() {
 
   return (
     <div ref={rootRef} className={`u031-language${isOpen ? " is-open" : ""}`} onPointerEnter={() => { cancelScheduledClose(); if (!isOpen) open(); }} onPointerLeave={scheduleClose}> 
-      <button className="u031-language__trigger" type="button" aria-haspopup="listbox" aria-expanded={isOpen} aria-controls={listId} aria-label={languageLabel} onClick={() => (isOpen ? close(true) : open())} onKeyDown={(event) => { if (event.key === "ArrowDown" || event.key === "ArrowUp") { event.preventDefault(); open(); } }}>
+      <button className="u031-language__trigger" type="button" aria-busy={isLanguageLoading} aria-haspopup="listbox" aria-expanded={isOpen} aria-controls={listId} aria-label={languageLabel} onClick={() => (isOpen ? close(true) : open())} onKeyDown={(event) => { if (event.key === "ArrowDown" || event.key === "ArrowUp") { event.preventDefault(); open(); } }}>
         <img className="u031-language__translate" src={`${import.meta.env.BASE_URL}translate.svg`} alt="" aria-hidden="true" />
         <span className="sr-only">{selected.name}</span>
       </button>

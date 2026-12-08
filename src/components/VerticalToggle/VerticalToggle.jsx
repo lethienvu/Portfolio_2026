@@ -1,6 +1,7 @@
 import { useState, useEffect, useMemo } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import './VerticalToggle.css';
+import { navigateToSection } from '../../hooks/sectionNavigation.js';
 
 export default function VerticalToggle() {
   const { t, lang } = useLanguage();
@@ -36,7 +37,7 @@ export default function VerticalToggle() {
 
   const handleSectionChange = (sectionId) => {
     setActiveSection(sectionId);
-    document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth' });
+    navigateToSection(sectionId);
   };
 
   return (

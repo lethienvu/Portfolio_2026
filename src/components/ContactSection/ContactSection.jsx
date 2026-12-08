@@ -201,7 +201,7 @@ export default function ContactSection() {
     '';
 
   return (
-    <section id="contact" className="contact" aria-labelledby="contact-heading">
+    <section className="contact" aria-labelledby="contact-heading">
       <div className="container">
         <header className="contact__intro">
           <div className="contact__intro-copy">

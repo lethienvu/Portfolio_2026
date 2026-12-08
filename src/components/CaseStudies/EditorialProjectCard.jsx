@@ -1,3 +1,4 @@
+import ProgressiveImage from '../ProgressiveImage.jsx';
 import './EditorialProjectCard.css';
 import { projectCoverMedia } from './projectCoverMedia.js';
 
@@ -11,10 +12,10 @@ export default function EditorialProjectCard({ index, title, image, category, su
   const logo = index === 11 ? null : index >= 6 ? image : `${import.meta.env.BASE_URL}product/${media.logo}`;
   const background = media.background === 'existing' ? image : media.background;
   return <article className="cover-project" aria-labelledby={`project-title-${index}`}>
-    {background && <img className="cover-project__image" src={background} style={{ objectPosition: media.position }} alt="" loading="lazy" />}
+    {background && <ProgressiveImage className="cover-project__image" src={background} style={{ objectPosition: media.position }} alt="" loading="lazy" />}
     <div className="cover-project__top">
       <span className="cover-project__category">{categoryLabel}</span>
-      {logo && <span className="cover-project__logo"><img src={logo} alt={index >= 6 ? title : media.product} /></span>}
+      {logo && <span className="cover-project__logo"><ProgressiveImage src={logo} alt={index >= 6 ? title : media.product} /></span>}
     </div>
     <div className="cover-project__body">
       <h4 id={`project-title-${index}`}>{title}</h4>

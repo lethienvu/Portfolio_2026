@@ -15,7 +15,7 @@ export function useScrollAnimation() {
     ].join(', ');
     const elements = [...document.querySelectorAll(selector)];
 
-    if (prefersReducedMotion) {
+    if (prefersReducedMotion || !('IntersectionObserver' in window)) {
       elements.forEach((element) => element.classList.add('animate-on-scroll', 'animated'));
       return undefined;
     }
@@ -28,9 +28,18 @@ export function useScrollAnimation() {
       });
     }, { threshold: 0.08, rootMargin: '0px 0px -6%' });
 
+    const mutations = new MutationObserver(records => {
+      records.forEach(record => record.addedNodes.forEach(node => {
+        if (!(node instanceof Element)) return;
+        if (node.matches(selector)) observer.observe(node);
+        node.querySelectorAll(selector).forEach(element => observer.observe(element));
+      }));
+    });
+    mutations.observe(document.getElementById('main-content'), { childList: true, subtree: true });
+
     // Let the first paint settle, then hydrate motion without blocking the hero.
     const timeoutId = window.setTimeout(() => elements.forEach((element) => observer.observe(element)), 80);
-    return () => { window.clearTimeout(timeoutId); observer.disconnect(); };
+    return () => { window.clearTimeout(timeoutId); observer.disconnect(); mutations.disconnect(); };
   }, []);
 }
 

@@ -1,3 +1,4 @@
+import ProgressiveImage from '../ProgressiveImage.jsx';
 import { useLanguage } from '../../i18n/LanguageContext';
 import './ClientsAndProducts.css';
 
@@ -15,12 +16,12 @@ import vietUcImg from '../../assets/customer/VietUc_Logo.webp';
 function LogoWithSkeleton({ logo: src, name, fullName, className }) {
   return (
     <div className={`cap-client-logo ${className}`} tabIndex="0" aria-label={fullName} onClick={(event) => event.stopPropagation()}>
-      <img
+      <ProgressiveImage
         src={src}
         alt={name}
         width="120"
         height="60"
-        loading="eager"
+        loading="lazy"
         decoding="async"
       />
       <span className="cap-client-logo__tooltip" role="tooltip">{fullName}</span>
@@ -44,7 +45,7 @@ export default function ClientsAndProducts() {
   ];
 
   return (
-    <section className="cap-section" id="clients-products">
+    <section className="cap-section">
       <div className="cap-section__aura" aria-hidden="true">
         <div className="cap-section__aura-layer cap-section__aura-layer--one" />
         <div className="cap-section__aura-layer cap-section__aura-layer--two" />

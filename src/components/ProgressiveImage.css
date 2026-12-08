@@ -1,0 +1,6 @@
+.progressive-image--loading {
+  background-color: var(--color-black-05);
+  animation: image-loading-pulse var(--transition-pulse);
+}
+@keyframes image-loading-pulse { 50% { background-color: var(--color-black-10); } }
+@media (prefers-reduced-motion: reduce) { .progressive-image--loading { animation: none; } }
