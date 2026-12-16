@@ -60,9 +60,9 @@
 /* Bento layout + shared card surface */
 .contact__grid {
   display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: 14px;
-  align-items: stretch;
+  grid-template-columns: minmax(0, 1fr) 260px;
+  gap: var(--space-5);
+  align-items: center;
 }
 .contact__cell {
   position: relative;
@@ -86,7 +86,6 @@
    Hotspot percentages map to the SVG's 1050 × 600 coordinate system. */
 .contact__business-card {
   position: relative;
-  grid-column: 1 / -1;
   width: 100%;
   max-width: 1050px;
   margin-inline: auto;
@@ -206,6 +205,9 @@
 .contact__toast[data-state="err"] .contact__toast-icon { color: var(--color-danger-text); background: var(--color-danger-bg); }
 
 /* Responsive */
+@media (max-width: 900px) {
+  .contact__grid { grid-template-columns: minmax(0, 1fr); }
+}
 @media (max-width: 680px) {
   .contact { padding: 4.25rem 0; }
   .contact .container { width: min(100% - 32px, 560px); }

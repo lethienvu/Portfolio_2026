@@ -1,6 +1,7 @@
 import { createPortal } from 'react-dom';
 import { useEffect, useRef, useState, useCallback } from 'react';
 import './ContactSection.css';
+import QrShareCard from './QrShareCard.jsx';
 import { useLanguage } from '../../i18n/LanguageContext.jsx';
 import qrZaloImg from '../../assets/contactImg/QR_Zalo.webp';
 
@@ -229,6 +230,7 @@ export default function ContactSection() {
           </div>
 
 
+          <QrShareCard />
         </div>{/* /grid */}
       </div>
 

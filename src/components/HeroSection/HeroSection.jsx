@@ -118,7 +118,7 @@ export default function HeroSection() {
             {specialties.map((specialty) => <li key={specialty}><span>{specialty}</span></li>)}
           </ul>
           <div className="hero__actions hero__entrance">
-            <a href={`${import.meta.env.BASE_URL}LeThienVu_CV.pdf`} download="LeThienVu_CV.pdf" className="btn btn-primary btn--md">{h.cta.cv}</a>
+            <a href={`${import.meta.env.BASE_URL}CV_LeThienVu_ERP_SoftwareEngineer_2026.pdf`} download="CV_LeThienVu_ERP_SoftwareEngineer_2026.pdf" className="btn btn-primary btn--md">{h.cta.cv}</a>
             <a href="#case-studies" className="btn btn-secondary btn--md">{h.cta.projects}</a>
           </div>
         </div>
