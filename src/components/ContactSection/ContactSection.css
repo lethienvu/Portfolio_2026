@@ -60,7 +60,7 @@
 /* Bento layout + shared card surface */
 .contact__grid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 260px;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
   gap: var(--space-5);
   align-items: stretch;
 }
