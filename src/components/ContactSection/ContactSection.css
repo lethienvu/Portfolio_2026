@@ -62,7 +62,7 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr) 260px;
   gap: var(--space-5);
-  align-items: center;
+  align-items: stretch;
 }
 .contact__cell {
   position: relative;

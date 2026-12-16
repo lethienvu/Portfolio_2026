@@ -57,3 +57,16 @@
   .u478 *, .u478 *::before, .u478 *::after { animation:none; transition:none; }
   .u478 .u478-br { opacity:1; transform:none; }
 }
+
+/* Match the image-backed business card without changing its aspect ratio or
+   percentage-based action hotspots. Stacked cards keep their natural height. */
+@media (min-width: 901px) {
+  .u478 { align-self: stretch; align-items: stretch; }
+  .u478 .u478-c {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .u478 .u478-q { flex-shrink: 0; }
+  .u478 .u478-cp { flex-shrink: 0; }
+}
