@@ -4,7 +4,7 @@ import react from '@vitejs/plugin-react'
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react()],
-  base: '/Portfolio_FullStackDev/',
+  base: '/Portfolio_2026/',
   // Keep images as independently cacheable assets instead of Base64 in JS chunks.
   assetsInlineLimit: 0,
   build: {
