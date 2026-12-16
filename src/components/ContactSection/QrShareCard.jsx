@@ -1,24 +1,15 @@
 // Lucian UX/UI Prompt #478 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#478
 import { useEffect, useRef, useState } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext.jsx';
-import { encodeQr } from './portfolioQr.js';
+import suppliedQr from '../../assets/contactImg/LeThienVu_QR.png';
 import './QrShareCard.css';
 
 const URL = 'https://lethienvu.github.io/Portfolio_2026/';
-const qr = encodeQr(URL);
-const pad = 4; // A full four-module quiet zone for reliable camera detection.
-const size = qr.n + pad * 2;
-const eyes = [[0, 0], [qr.n - 7, 0], [0, qr.n - 7]];
-let modules = '';
-for (let y = 0; y < qr.n; y++) for (let x = 0; x < qr.n; x++) {
-  const finder = eyes.some(([fx, fy]) => x >= fx && x < fx + 7 && y >= fy && y < fy + 7);
-  if (qr.M[y][x] && !finder) modules += `M${x + pad + .06} ${y + pad + .06}h.88v.88h-.88z`;
-}
 const labels = {
-  vi: { label: 'Chia sẻ portfolio bằng mã QR', copy: 'Sao chép liên kết', copied: 'Đã sao chép', error: 'Không thể sao chép. Bạn có thể sao chép liên kết bên trên.' },
-  en: { label: 'Share portfolio with QR code', copy: 'Copy link', copied: 'Copied', error: 'Could not copy. You can copy the link above manually.' },
-  ja: { label: 'QRコードでポートフォリオを共有', copy: 'リンクをコピー', copied: 'コピーしました', error: 'コピーできませんでした。上のリンクを手動でコピーしてください。' },
-  zh: { label: '通过二维码分享作品集', copy: '复制链接', copied: '已复制', error: '无法自动复制，请手动复制上方链接。' },
+  vi: { label: 'Mã QR liên hệ Lê Thiên Vũ', copy: 'Sao chép liên kết', copied: 'Đã sao chép', error: 'Không thể sao chép. Bạn có thể sao chép liên kết bên trên.' },
+  en: { label: 'Le Thien Vu contact QR code', copy: 'Copy link', copied: 'Copied', error: 'Could not copy. You can copy the link above manually.' },
+  ja: { label: 'Lê Thiên Vũの連絡先QRコード', copy: 'リンクをコピー', copied: 'コピーしました', error: 'コピーできませんでした。上のリンクを手動でコピーしてください。' },
+  zh: { label: 'Lê Thiên Vũ的联系方式二维码', copy: '复制链接', copied: '已复制', error: '无法自动复制，请手动复制上方链接。' },
 };
 
 export default function QrShareCard() {
@@ -57,13 +48,7 @@ export default function QrShareCard() {
   return <div ref={root} className={`u478${visible ? ' is-in' : ''}`}>
     <section className="u478-c" aria-label={t.label}>
       <div className="u478-q">
-        <svg viewBox={`0 0 ${size} ${size}`} role="img" aria-label={`${t.label}: ${URL}`} shapeRendering="geometricPrecision">
-          <path className="m" d={modules} />
-          {eyes.map(([x, y]) => <g key={`${x}-${y}`}>
-            <rect className="f" x={x + pad + .5} y={y + pad + .5} width="6" height="6" rx="1.7" strokeWidth="1" />
-            <rect className="e" x={x + pad + 2} y={y + pad + 2} width="3" height="3" rx=".9" />
-          </g>)}
-        </svg>
+        <img src={suppliedQr} alt={t.label} width="1424" height="1424" loading="lazy" decoding="async" />
         <span className="u478-br" aria-hidden="true"><i /><i /><i /><i /></span>
         <span className="u478-sc" aria-hidden="true"><i /></span>
       </div>
