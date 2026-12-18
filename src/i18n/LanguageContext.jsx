@@ -1,6 +1,7 @@
 /* eslint-disable react-refresh/only-export-components */
 import { createContext, useContext, useRef, useState } from 'react';
 import vi from './vi';
+import { detectLanguage, saveLanguagePreference } from './languagePreference.js';
 const loaders = { en: () => import('./en.js'), ja: () => import('./ja.js'), zh: () => import('./zh.js') };
 const translations = { vi };
 const pending = {};
@@ -14,6 +15,18 @@ function loadLanguage(lang) {
   }).catch(error => { delete pending[lang]; throw error; });
 }
 
+let initialLanguage = 'vi';
+
+// Resolve the first dictionary before mounting, without rendering a fallback flash.
+export async function initializeLanguage() {
+  const detected = detectLanguage();
+  try {
+    await loadLanguage(detected);
+    initialLanguage = detected;
+  } catch { initialLanguage = 'vi'; }
+  document.documentElement.lang = initialLanguage;
+}
+
 const LanguageContext = createContext(null);
 
 /**
@@ -23,7 +36,7 @@ const LanguageContext = createContext(null);
  * setLang: switches between languages
  */
 export function LanguageProvider({ children }) {
-  const [lang, commitLang] = useState('vi');
+  const [lang, commitLang] = useState(initialLanguage);
   const [isLanguageLoading, setIsLanguageLoading] = useState(false);
   const [languageError, setLanguageError] = useState(false);
   const request = useRef(0);
@@ -34,7 +47,11 @@ export function LanguageProvider({ children }) {
     setIsLanguageLoading(true);
     try {
       await loadLanguage(next);
-      if (current === request.current) commitLang(next);
+      if (current === request.current) {
+        commitLang(next);
+        document.documentElement.lang = next;
+        saveLanguagePreference(next);
+      }
     } catch {
       if (current === request.current) setLanguageError(true);
     } finally {

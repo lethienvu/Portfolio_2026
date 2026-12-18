@@ -1,3 +1,4 @@
+import { contactCard } from '../../data/contactCard.js';
 import { createPortal } from 'react-dom';
 import { useEffect, useRef, useState, useCallback } from 'react';
 import './ContactSection.css';
@@ -220,7 +221,7 @@ export default function ContactSection() {
               width="1050" height="600"
               loading="lazy" decoding="async"
             />
-            <a className="contact__card-hotspot contact__card-hotspot--save" href={`${import.meta.env.BASE_URL}vcard.vcf`} download aria-label={t.vcardBtn} title={t.vcardBtn} />
+            <a className="contact__card-hotspot contact__card-hotspot--save" href={contactCard.vcardUrl} download={contactCard.filename} aria-label={t.vcardBtn} title={t.vcardBtn} />
             <a className="contact__card-hotspot contact__card-hotspot--call" href={`tel:${PHONE}`} aria-label="Call now — (+84) 945 949 065" title={t.phoneHint} />
             <a className="contact__card-hotspot contact__card-hotspot--send" href={`mailto:${EMAIL}`} aria-label="Send mail — lethienvu.se@gmail.com" title={t.send} />
             <a className="contact__card-hotspot contact__card-hotspot--zalo" href="https://zalo.me/84945949065" target="_blank" rel="noopener noreferrer" aria-label="Chat now — Zalo" title="Chat now — Zalo" />

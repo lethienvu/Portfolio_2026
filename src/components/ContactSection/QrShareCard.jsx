@@ -1,3 +1,4 @@
+import { contactCard } from '../../data/contactCard.js';
 // Lucian UX/UI Prompt #478 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#478
 import { useEffect, useRef, useState } from 'react';
 import { useLanguage } from '../../i18n/LanguageContext.jsx';
@@ -32,7 +33,7 @@ export default function QrShareCard() {
         <span className="u478-sc" aria-hidden="true"><i /></span>
       </div>
       <p className="u478-u">{t.format}</p>
-      <a className="u478-save" href={`${import.meta.env.BASE_URL}LeThienVu.vcf`} download="LeThienVu.vcf">
+      <a className="u478-save" href={contactCard.vcardUrl} download={contactCard.filename}>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4M5 16v5h14v-5" /></svg>
         {t.save}
       </a>

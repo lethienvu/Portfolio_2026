@@ -1,3 +1,4 @@
+import { contactCard } from '../../data/contactCard.js';
 import './ProfileCard.css';
 import { useLanguage } from '../../i18n/LanguageContext.jsx';
 import avatarImg from '../../assets/profile-avatar.webp';
@@ -95,7 +96,7 @@ export default function ProfileCard() {
               <ZaloIcon />
             </a>
           </div>
-          <a href={`${import.meta.env.BASE_URL}vcard.vcf`} download="LeThienVu_Contact.vcf" className="pcard__contact-btn">
+          <a href={contactCard.vcardUrl} download={contactCard.filename} className="pcard__contact-btn">
             {card.contactBtn}
           </a>
         </div>
